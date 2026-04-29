@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Galería - Landing Pages para Negocios Locales</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            padding: 2rem;
+            color: #1e2a3a;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 0.5rem;
+            font-size: 2.5rem;
+        }
+        .subtitulo {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 3rem;
+            font-size: 1.2rem;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        .card {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 20px 35px -10px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+        }
+        .card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .card-content {
+            padding: 1.5rem;
+        }
+        .card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.75rem;
+        }
+        .card p {
+            color: #4a5568;
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+        }
+        .btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn:hover {
+            background: #1d4ed8;
+        }
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 2rem;
+            color: #6c757d;
+            border-top: 1px solid #e2e8f0;
+        }
+        @media (max-width: 700px) {
+            body { padding: 1rem; }
+            h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🚀 Landing pages que venden</h1>
+    <div class="subtitulo">Diseños modernos para negocios locales | Hosting gratis en GitHub Pages</div>
+    <div class="grid">
+        <div class="card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&auto=format" alt="Restaurante">
+            <div class="card-content">
+                <h3>🍽️ Restaurante</h3>
+                <p>Menú digital, reservas, galería de comida. Ideal para aumentar pedidos a domicilio.</p>
+                <a href="restaurante.html" class="btn">Ver demo →</a>
+            </div>
+        </div>
+        <div class="card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=600&auto=format" alt="Belleza">
+            <div class="card-content">
+                <h3>💇 Salón de Belleza</h3>
+                <p>Galería de cortes, reserva de citas por WhatsApp, precios de servicios.</p>
+                <a href="belleza.html" class="btn">Ver demo →</a>
+            </div>
+        </div>
+        <div class="card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=600&auto=format" alt="Taller Mecánico">
+            <div class="card-content">
+                <h3>🔧 Taller Mecánico</h3>
+                <p>Servicios 24/7, diagnóstico rápido, botón de emergencia y presupuestos.</p>
+                <a href="mecanica.html" class="btn">Ver demo →</a>
+            </div>
+        </div>
+    </div>
+    <footer>
+        📍 ¿Quieres tu propia landing? <strong>Contáctame</strong> — Diseño + hosting por solo $150 USD
+    </footer>
+</div>
+</body>
+</html>
