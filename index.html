@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Galería - Landing Pages para Negocios Locales</title>
+    <meta name="description" content="Landing pages profesionales para negocios locales. Restaurantes, salones de belleza, talleres mecánicos. Diseño moderno y hosting incluido.">
+    <title>César Ponce | Landing pages para negocios locales</title>
     <style>
         * {
             margin: 0;
@@ -12,115 +13,233 @@
         }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #f5f7fa;
-            padding: 2rem;
-            color: #1e2a3a;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9edf2 100%);
+            padding: 2rem 1rem;
+            color: #1e293b;
         }
         .container {
-            max-width: 1200px;
+            max-width: 1280px;
             margin: 0 auto;
         }
-        h1 {
+        /* Header */
+        .header {
             text-align: center;
-            margin-bottom: 0.5rem;
-            font-size: 2.5rem;
-        }
-        .subtitulo {
-            text-align: center;
-            color: #2c3e50;
             margin-bottom: 3rem;
-            font-size: 1.2rem;
         }
+        .header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #1e293b, #3b82f6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.75rem;
+        }
+        .header p {
+            font-size: 1.2rem;
+            color: #475569;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .badge {
+            display: inline-block;
+            background: #10b981;
+            color: white;
+            padding: 0.25rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+        }
+        /* Grid de tarjetas */
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 2rem;
+            margin-bottom: 3rem;
         }
         .card {
             background: white;
-            border-radius: 1rem;
+            border-radius: 1.5rem;
             overflow: hidden;
-            box-shadow: 0 20px 35px -10px rgba(0,0,0,0.1);
-            transition: transform 0.2s ease;
+            box-shadow: 0 20px 35px -10px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            cursor: pointer;
         }
         .card:hover {
             transform: translateY(-8px);
+            box-shadow: 0 25px 40px -12px rgba(0,0,0,0.2);
         }
         .card-img {
             width: 100%;
-            height: 200px;
+            height: 220px;
             object-fit: cover;
+            transition: transform 0.3s;
+        }
+        .card:hover .card-img {
+            transform: scale(1.02);
         }
         .card-content {
             padding: 1.5rem;
         }
         .card h3 {
             font-size: 1.8rem;
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.5rem;
         }
         .card p {
-            color: #4a5568;
+            color: #64748b;
             line-height: 1.5;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .card-features {
+            list-style: none;
+            margin: 1rem 0;
+        }
+        .card-features li {
+            padding: 0.3rem 0;
+            color: #475569;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .card-features li::before {
+            content: "✓";
+            color: #10b981;
+            font-weight: bold;
+        }
+        .precio {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #3b82f6;
+            margin: 1rem 0;
+        }
+        .precio span {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            font-weight: normal;
         }
         .btn {
             display: inline-block;
-            background: #2563eb;
+            background: #3b82f6;
             color: white;
             text-decoration: none;
             padding: 0.75rem 1.5rem;
             border-radius: 2rem;
             font-weight: 600;
-            transition: background 0.2s;
+            transition: all 0.2s;
+            width: 100%;
+            text-align: center;
         }
         .btn:hover {
-            background: #1d4ed8;
+            background: #2563eb;
+            transform: scale(0.98);
+        }
+        /* Sección de contacto */
+        .contacto {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+        }
+        .contacto h2 {
+            margin-bottom: 1rem;
+        }
+        .contacto p {
+            color: #64748b;
+            margin-bottom: 1.5rem;
+        }
+        .btn-whatsapp {
+            background: #25D366;
+            display: inline-block;
+            width: auto;
+            padding: 0.75rem 2rem;
+        }
+        .btn-whatsapp:hover {
+            background: #128C7E;
         }
         footer {
             text-align: center;
             margin-top: 3rem;
-            padding: 2rem;
-            color: #6c757d;
+            padding: 2rem 0 0;
+            color: #94a3b8;
             border-top: 1px solid #e2e8f0;
+            font-size: 0.85rem;
         }
         @media (max-width: 700px) {
             body { padding: 1rem; }
-            h1 { font-size: 1.8rem; }
+            .header h1 { font-size: 1.8rem; }
         }
     </style>
 </head>
 <body>
 <div class="container">
-    <h1>🚀 Landing pages que venden</h1>
-    <div class="subtitulo">Diseños modernos para negocios locales | Hosting gratis en GitHub Pages</div>
+    <div class="header">
+        <div class="badge">🚀 Hosting gratuito por 1 año</div>
+        <h1>Landing pages que venden</h1>
+        <p>Diseños modernos y rápidos para tu negocio local. Elige el modelo que más te guste.</p>
+    </div>
+    
     <div class="grid">
+        <!-- Restaurante -->
         <div class="card">
             <img class="card-img" src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&auto=format" alt="Restaurante">
             <div class="card-content">
                 <h3>🍽️ Restaurante</h3>
-                <p>Menú digital, reservas, galería de comida. Ideal para aumentar pedidos a domicilio.</p>
+                <p>Menú digital, reservas online, galería de comida.</p>
+                <ul class="card-features">
+                    <li>Botón de WhatsApp directo</li>
+                    <li>Formulario de reservas</li>
+                    <li>Mapa de ubicación</li>
+                </ul>
+                <div class="precio">Desde $150 <span>+ hosting gratis</span></div>
                 <a href="restaurante.html" class="btn">Ver demo →</a>
             </div>
         </div>
+        
+        <!-- Belleza -->
         <div class="card">
-            <img class="card-img" src="https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=600&auto=format" alt="Belleza">
+            <img class="card-img" src="https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=600&auto=format" alt="Salón de Belleza">
             <div class="card-content">
                 <h3>💇 Salón de Belleza</h3>
-                <p>Galería de cortes, reserva de citas por WhatsApp, precios de servicios.</p>
+                <p>Catálogo de servicios, galería de trabajos, citas.</p>
+                <ul class="card-features">
+                    <li>Agenda tu cita por WhatsApp</li>
+                    <li>Galería de cortes y estilos</li>
+                    <li>Precios visibles</li>
+                </ul>
+                <div class="precio">Desde $130 <span>+ hosting gratis</span></div>
                 <a href="belleza.html" class="btn">Ver demo →</a>
             </div>
         </div>
+        
+        <!-- Taller Mecánico -->
         <div class="card">
             <img class="card-img" src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=600&auto=format" alt="Taller Mecánico">
             <div class="card-content">
                 <h3>🔧 Taller Mecánico</h3>
-                <p>Servicios 24/7, diagnóstico rápido, botón de emergencia y presupuestos.</p>
+                <p>Servicios 24/7, diagnóstico rápido, urgencias.</p>
+                <ul class="card-features">
+                    <li>Botón de emergencia destacado</li>
+                    <li>Presupuesto sin compromiso</li>
+                    <li>Atención inmediata</li>
+                </ul>
+                <div class="precio">Desde $140 <span>+ hosting gratis</span></div>
                 <a href="mecanica.html" class="btn">Ver demo →</a>
             </div>
         </div>
     </div>
+    
+    <div class="contacto">
+        <h2>📱 ¿Tienes un negocio y quieres tu propia página?</h2>
+        <p>¡Escríbeme! Te ayudo a elegir el mejor diseño para tu negocio.</p>
+        <a href="https://wa.me/5359522128?text=Hola%2C%20vi%20tu%20portafolio%20de%20landing%20pages%20y%20me%20interesa%20una%20para%20mi%20negocio" class="btn btn-whatsapp" target="_blank">
+            💬 Contáctame por WhatsApp
+        </a>
+    </div>
+    
     <footer>
-        📍 ¿Quieres tu propia landing? <strong>Contáctame</strong> — Diseño + hosting por solo $150 USD
+        <p>📍 Diseñador web especializado en negocios locales | Páginas 100% responsive</p>
+        <p>© 2025 - Hosting gratuito incluido por 1 año</p>
     </footer>
 </div>
 </body>
