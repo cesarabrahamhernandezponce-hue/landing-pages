@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurante Sabores Locales | Pedidos y Reservas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #2d3748; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+        /* Header */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600&auto=format');
+            background-size: cover; background-position: center; height: 80vh; display: flex; align-items: center; color: white;
+        }
+        .hero-content h1 { font-size: 3.5rem; margin-bottom: 1rem; }
+        .hero-content p { font-size: 1.3rem; margin-bottom: 2rem; }
+        .btn-primary { background: #e67e22; color: white; padding: 0.8rem 2rem; border-radius: 40px; text-decoration: none; font-weight: bold; display: inline-block; transition: 0.3s; }
+        .btn-primary:hover { background: #d35400; transform: scale(1.05); }
+        /* Secciones */
+        section { padding: 4rem 0; }
+        h2 { text-align: center; font-size: 2.2rem; margin-bottom: 2rem; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .card { background: #fff; border-radius: 1rem; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.05); transition: 0.2s; text-align: center; padding: 1.5rem; }
+        .card img { width: 100%; height: 200px; object-fit: cover; border-radius: 1rem; margin-bottom: 1rem; }
+        .precio { font-size: 1.8rem; font-weight: bold; color: #e67e22; margin: 1rem 0; }
+        .testimonio { background: #fef9e6; border-left: 5px solid #e67e22; padding: 1.5rem; margin: 1rem 0; border-radius: 12px; }
+        form { max-width: 600px; margin: 0 auto; background: #f8f9fa; padding: 2rem; border-radius: 1rem; }
+        input, textarea, button { width: 100%; padding: 0.8rem; margin: 0.5rem 0; border: 1px solid #ddd; border-radius: 8px; }
+        button { background: #e67e22; color: white; font-weight: bold; border: none; cursor: pointer; }
+        .whatsapp-float {
+            position: fixed; bottom: 20px; right: 20px; background: #25D366; color: white; width: 60px; height: 60px;
+            border-radius: 50%; text-align: center; font-size: 30px; line-height: 60px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 100; transition: 0.2s;
+        }
+        .whatsapp-float:hover { transform: scale(1.1); background: #128C7E; }
+        footer { background: #1e293b; color: white; text-align: center; padding: 2rem; margin-top: 2rem; }
+        iframe { width: 100%; height: 300px; border: 0; border-radius: 1rem; }
+        @media (max-width: 768px) { .hero { height: 60vh; } .hero-content h1 { font-size: 2rem; } }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <div class="container hero-content">
+        <h1>🍴 Sabores Locales</h1>
+        <p>Cocina tradicional con un toque moderno · Comida para llevar y reservaciones</p>
+        <a href="#contacto" class="btn-primary"><i class="fas fa-calendar-alt"></i> Reservar mesa</a>
+        <a href="#menu" class="btn-primary" style="background:#2c3e50; margin-left: 10px;">Ver menú</a>
+    </div>
+</div>
+
+<section id="menu">
+    <div class="container">
+        <h2>📖 Nuestros platos estrella</h2>
+        <div class="grid-3">
+            <div class="card"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&auto=format" alt="Pasta"><h3>Pasta al Pesto</h3><p>Albahaca fresca, piñones y parmesano.</p><div class="precio">$12.90</div></div>
+            <div class="card"><img src="https://images.unsplash.com/photo-1559847844-5315695dadae?w=400&auto=format" alt="Pizza"><h3>Pizza Margarita</h3><p>Mozzarella, tomate y albahaca.</p><div class="precio">$10.50</div></div>
+            <div class="card"><img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=400&auto=format" alt="Postre"><h3>Tres Leches</h3><p>Esponjoso pastel con crema.</p><div class="precio">$5.90</div></div>
+        </div>
+    </div>
+</section>
+
+<section class="testimonios">
+    <div class="container">
+        <h2>📢 Lo que dicen nuestros clientes</h2>
+        <div class="grid-3">
+            <div class="testimonio">⭐️⭐️⭐️⭐️⭐️ "La mejor pasta de la ciudad. Atención rápida y ambiente acogedor." – Laura G.</div>
+            <div class="testimonio">⭐️⭐️⭐️⭐️⭐️ "Pedí a domicilio y llegó en 30 min. Excelente servicio." – Carlos M.</div>
+            <div class="testimonio">⭐️⭐️⭐️⭐️⭐️ "El tres leches es espectacular. Volveré sin duda." – Ana R.</div>
+        </div>
+    </div>
+</section>
+
+<section id="paquetes">
+    <div class="container">
+        <h2>💰 Paquetes para tu negocio (ejemplo)</h2>
+        <div class="grid-3">
+            <div class="card"><h3>Básico</h3><p>Landing page con menú digital y WhatsApp.</p><div class="precio">$150</div><button class="btn-primary" style="background:#2c3e50;">Lo quiero</button></div>
+            <div class="card"><h3>Profesional</h3><p>+ Reservas online, galería y mapa interactivo.</p><div class="precio">$250</div><button class="btn-primary">Lo quiero</button></div>
+            <div class="card"><h3>Premium</h3><p>+ SEO local, integración con redes y chat.</p><div class="precio">$380</div><button class="btn-primary">Lo quiero</button></div>
+        </div>
+    </div>
+</section>
+
+<section id="contacto">
+    <div class="container">
+        <h2>📞 Contáctanos o reserva</h2>
+        <form action="https://formsubmit.co/tu-email@dominio.com" method="POST">
+            <input type="text" name="nombre" placeholder="Tu nombre" required>
+            <input type="email" name="email" placeholder="Correo electrónico" required>
+            <input type="tel" name="telefono" placeholder="Teléfono">
+            <textarea name="mensaje" rows="4" placeholder="¿Cuántas personas? ¿Fecha?"></textarea>
+            <button type="submit">Enviar reserva</button>
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_next" value="https://tusitio.github.io/gracias.html">
+        </form>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2>📍 Dónde estamos</h2>
+        <iframe src="https://maps.google.com/maps?q=Av.%20Siempre%20Viva%20123,%20Ciudad&t=&z=15&ie=UTF8&iwloc=&output=embed" allowfullscreen></iframe>
+    </div>
+</section>
+
+<footer>
+    <p>🍽️ Sabores Locales - Todos los derechos reservados | Diseño profesional para restaurantes</p>
+</footer>
+
+<a href="https://wa.me/521234567890?text=Hola%2C%20quiero%20hacer%20una%20reserva%20en%20Sabores%20Locales" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salón Glamour | Tu estilo, nuestra pasión</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', 'Segoe UI', sans-serif; background: #fdf8f5; color: #3c2a2a; }
+        .container { max-width: 1100px; margin: auto; padding: 0 1.5rem; }
+        .hero-belleza {
+            background: linear-gradient(120deg, #f8cdda, #f8e0d4);
+            padding: 4rem 0;
+            text-align: center;
+        }
+        .hero-belleza h1 { font-size: 3rem; color: #b34180; }
+        .btn-rosa { background: #d45a7a; color: white; padding: 0.8rem 2rem; border-radius: 50px; text-decoration: none; display: inline-block; margin: 1rem; font-weight: bold; }
+        .galeria-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap: 1.5rem; margin: 2rem 0; }
+        .galeria-grid img { width: 100%; height: 250px; object-fit: cover; border-radius: 20px; box-shadow: 0 8px 15px rgba(0,0,0,0.1); transition: 0.2s; }
+        .servicio { background: white; padding: 1.5rem; border-radius: 20px; text-align: center; box-shadow: 0 5px 12px rgba(0,0,0,0.05); }
+        .precio-servicio { font-weight: bold; font-size: 1.5rem; color: #b34180; margin-top: 0.5rem; }
+        .testimonio-belleza { background: #fff0f5; padding: 1.2rem; border-radius: 20px; margin: 1rem; }
+        .whatsapp-float { position: fixed; bottom: 20px; right: 20px; background: #25D366; color: white; width: 60px; height: 60px; border-radius: 50%; text-align: center; font-size: 30px; line-height: 60px; z-index: 99; }
+        footer { background: #2d1c2c; color: #f0e6e6; text-align: center; padding: 2rem; margin-top: 3rem; }
+        form { background: white; border-radius: 20px; padding: 2rem; margin: 2rem 0; }
+        input, select, textarea, button { width: 100%; padding: 0.8rem; margin: 0.5rem 0; border-radius: 40px; border: 1px solid #f0c0c8; }
+        button { background: #d45a7a; color: white; font-weight: bold; border: none; }
+        @media (max-width: 700px) { .hero-belleza h1 { font-size: 2rem; } }
+    </style>
+</head>
+<body>
+
+<div class="hero-belleza">
+    <div class="container">
+        <h1>💇‍♀️ Salón Glamour</h1>
+        <p>Estilistas profesionales · Productos de alta calidad</p>
+        <a href="#cita" class="btn-rosa"><i class="fas fa-calendar-check"></i> Agendar cita</a>
+        <a href="#servicios" class="btn-rosa" style="background:#a14460;">Ver servicios</a>
+    </div>
+</div>
+
+<section id="galeria" class="container">
+    <h2 style="text-align:center; margin-top:2rem;">✨ Nuestros trabajos</h2>
+    <div class="galeria-grid">
+        <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=400&auto=format" alt="Corte de cabello">
+        <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=400&auto=format" alt="Coloración">
+        <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=400&auto=format" alt="Maquillaje">
+        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=400&auto=format" alt="Uñas">
+    </div>
+</section>
+
+<section id="servicios" class="container">
+    <h2 style="text-align:center;">💅 Servicios y precios</h2>
+    <div class="galeria-grid">
+        <div class="servicio"><i class="fas fa-cut fa-2x"></i><h3>Corte + Peinado</h3><div class="precio-servicio">$15</div></div>
+        <div class="servicio"><i class="fas fa-palette fa-2x"></i><h3>Coloración completa</h3><div class="precio-servicio">$45</div></div>
+        <div class="servicio"><i class="fas fa-hand-sparkles fa-2x"></i><h3>Manicure + Pedicure</h3><div class="precio-servicio">$25</div></div>
+        <div class="servicio"><i class="fas fa-smile fa-2x"></i><h3>Maquillaje social</h3><div class="precio-servicio">$30</div></div>
+    </div>
+</section>
+
+<section class="container">
+    <h2 style="text-align:center;">⭐ Testimonios reales</h2>
+    <div class="galeria-grid">
+        <div class="testimonio-belleza">⭐⭐⭐⭐⭐ "Siempre salgo feliz, atención personalizada. ¡Recomendado!" – Mariana L.</div>
+        <div class="testimonio-belleza">⭐⭐⭐⭐⭐ "El mejor balayage que me han hecho. Volveré cada mes." – Fernanda R.</div>
+        <div class="testimonio-belleza">⭐⭐⭐⭐⭐ "Ambiente relajado y precios justos." – Valeria P.</div>
+    </div>
+</section>
+
+<section id="paquetes" class="container">
+    <h2 style="text-align:center;">📦 Paquetes para tu negocio (precios referenciales)</h2>
+    <div class="galeria-grid">
+        <div class="servicio"><h3>Básico</h3><p>Landing con galería y botón WhatsApp</p><div class="precio-servicio">$130</div></div>
+        <div class="servicio"><h3>Profesional</h3><p>+ Formulario de citas y mapa</p><div class="precio-servicio">$220</div></div>
+        <div class="servicio"><h3>Premium</h3><p>+ Catálogo de servicios y SEO</p><div class="precio-servicio">$350</div></div>
+    </div>
+</section>
+
+<section id="cita" class="container">
+    <h2 style="text-align:center;">📅 Reserva tu cita</h2>
+    <form action="https://formsubmit.co/tu-email@dominio.com" method="POST">
+        <input type="text" name="nombre" placeholder="Nombre completo" required>
+        <input type="email" name="email" placeholder="Correo" required>
+        <select name="servicio">
+            <option>Corte + Peinado</option>
+            <option>Coloración</option>
+            <option>Manicure/Pedicure</option>
+        </select>
+        <input type="date" name="fecha">
+        <textarea name="mensaje" placeholder="Comentarios..."></textarea>
+        <button type="submit">Solicitar cita</button>
+        <input type="hidden" name="_next" value="https://tusitio.github.io/gracias.html">
+    </form>
+</section>
+
+<section class="container">
+    <h2 style="text-align:center;">📍 Visítanos</h2>
+    <iframe src="https://maps.google.com/maps?q=Av.%20Las%20Flores%20456,%20Local%205&output=embed" width="100%" height="300" style="border-radius:20px;"></iframe>
+</section>
+
+<footer>
+    <p>💖 Salón Glamour - Tu belleza es nuestra arte | Síguenos en Instagram</p>
+</footer>
+
+<a href="https://wa.me/521234567890?text=Hola%2C%20quiero%20agendar%20una%20cita%20en%20Glamour" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+</body>
+</html>

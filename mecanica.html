@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mecánico Express - Reparación 24/7</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', system-ui, sans-serif; background: #f4f6f9; color: #1f2937; }
+        .hero-meca {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=1600&auto=format');
+            background-size: cover; background-position: center; color: white; text-align: center; padding: 5rem 1rem;
+        }
+        .hero-meca h1 { font-size: 3rem; }
+        .btn-emergencia { background: #dc2626; color: white; padding: 1rem 2rem; border-radius: 50px; font-weight: bold; text-decoration: none; display: inline-block; margin: 1rem; transition: 0.3s; }
+        .btn-emergencia:hover { background: #b91c1c; transform: scale(1.05); }
+        .container { max-width: 1200px; margin: auto; padding: 2rem 1.5rem; }
+        .servicios-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap: 1.5rem; margin-top: 2rem; }
+        .servicio-meca { background: white; border-radius: 1rem; padding: 1.5rem; text-align: center; box-shadow: 0 10px 15px -5px rgba(0,0,0,0.05); border-left: 5px solid #dc2626; }
+        .precio-meca { font-size: 1.6rem; font-weight: bold; color: #dc2626; margin: 0.5rem 0; }
+        .testimonio-meca { background: #eef2ff; padding: 1rem; border-radius: 1rem; margin: 1rem; }
+        .whatsapp-float { position: fixed; bottom: 20px; right: 20px; background: #25D366; width: 60px; height: 60px; border-radius: 50%; text-align: center; font-size: 30px; line-height: 60px; color: white; z-index: 99; }
+        footer { background: #111827; color: #9ca3af; text-align: center; padding: 2rem; margin-top: 3rem; }
+        form { background: white; border-radius: 1rem; padding: 2rem; margin-top: 2rem; }
+        input, textarea, button { width: 100%; padding: 0.8rem; margin: 0.5rem 0; border-radius: 0.5rem; border: 1px solid #d1d5db; }
+        button { background: #dc2626; color: white; font-weight: bold; border: none; cursor: pointer; }
+        iframe { width: 100%; height: 300px; border-radius: 1rem; }
+        @media (max-width: 700px) { .hero-meca h1 { font-size: 2rem; } }
+    </style>
+</head>
+<body>
+
+<div class="hero-meca">
+    <h1>🔧 Mecánico Express</h1>
+    <p>Diagnóstico en 30 min · Servicio a domicilio · Urgencias 24/7</p>
+    <a href="https://wa.me/521234567890?text=Necesito%20ayuda%20mecánica%20URGENTE" class="btn-emergencia"><i class="fas fa-phone-alt"></i> LLAMADA DE EMERGENCIA</a>
+</div>
+
+<section class="container">
+    <h2 style="text-align:center;">⚙️ Nuestros servicios</h2>
+    <div class="servicios-grid">
+        <div class="servicio-meca"><i class="fas fa-oil-can fa-2x"></i><h3>Cambio de aceite</h3><div class="precio-meca">$35</div></div>
+        <div class="servicio-meca"><i class="fas fa-car-battery fa-2x"></i><h3>Batería / alternador</h3><div class="precio-meca">$80+</div></div>
+        <div class="servicio-meca"><i class="fas fa-tools fa-2x"></i><h3>Frenos y suspensión</h3><div class="precio-meca">$150</div></div>
+        <div class="servicio-meca"><i class="fas fa-truck-pickup fa-2x"></i><h3>Diagnóstico computarizado</h3><div class="precio-meca">$25</div></div>
+    </div>
+</section>
+
+<section class="container">
+    <h2 style="text-align:center;">🛞 Lo que dicen nuestros clientes</h2>
+    <div class="servicios-grid">
+        <div class="testimonio-meca">⭐⭐⭐⭐⭐ "Llegaron en 20 minutos con la grúa, solucionaron mi problema rápido." – Javier T.</div>
+        <div class="testimonio-meca">⭐⭐⭐⭐⭐ "Honestos y profesionales. Me explicaron cada pieza que cambiaron." – Rocío M.</div>
+        <div class="testimonio-meca">⭐⭐⭐⭐⭐ "Atención 24/7, me salvaron un domingo en la madrugada." – Sebastián L.</div>
+    </div>
+</section>
+
+<section class="container">
+    <h2 style="text-align:center;">💰 Paquetes para tu taller (si eres dueño)</h2>
+    <div class="servicios-grid">
+        <div class="servicio-meca"><h3>Básico</h3><p>Landing con servicios y botón de WhatsApp</p><div class="precio-meca">$140</div></div>
+        <div class="servicio-meca"><h3>Profesional</h3><p>+ Formulario de cotización y mapa</p><div class="precio-meca">$240</div></div>
+        <div class="servicio-meca"><h3>Premium</h3><p>+ Botón de emergencia destacado y SEO local</p><div class="precio-meca">$390</div></div>
+    </div>
+</section>
+
+<section class="container">
+    <h2 style="text-align:center;">📝 Solicita presupuesto sin compromiso</h2>
+    <form action="https://formsubmit.co/tu-email@dominio.com" method="POST">
+        <input type="text" name="nombre" placeholder="Nombre y auto" required>
+        <input type="tel" name="telefono" placeholder="Teléfono" required>
+        <textarea name="problema" rows="3" placeholder="Describe la falla..."></textarea>
+        <button type="submit">Enviar y recibir presupuesto</button>
+        <input type="hidden" name="_next" value="https://tusitio.github.io/gracias.html">
+    </form>
+</section>
+
+<section class="container">
+    <h2 style="text-align:center;">📍 Taller central</h2>
+    <iframe src="https://maps.google.com/maps?q=Ruta%20Nacional%20N°%20500%2C%20Esquina%20Garaje&output=embed" allowfullscreen></iframe>
+    <p style="text-align:center; margin-top:1rem;"><i class="fas fa-clock"></i> Abierto 24 horas, los 365 días del año.</p>
+</section>
+
+<footer>
+    <p>🔩 Mecánico Express - Confianza y velocidad para tu vehículo. ¡Llámanos ya!</p>
+</footer>
+
+<a href="https://wa.me/521234567890?text=Necesito%20un%20mecánico%20urgente" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+</body>
+</html>
