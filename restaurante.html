@@ -1,116 +1,672 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Restaurante Sabores Locales | Pedidos y Reservas</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #2d3748; }
-        .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
-        /* Header */
-        .hero {
-            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600&auto=format');
-            background-size: cover; background-position: center; height: 80vh; display: flex; align-items: center; color: white;
-        }
-        .hero-content h1 { font-size: 3.5rem; margin-bottom: 1rem; }
-        .hero-content p { font-size: 1.3rem; margin-bottom: 2rem; }
-        .btn-primary { background: #e67e22; color: white; padding: 0.8rem 2rem; border-radius: 40px; text-decoration: none; font-weight: bold; display: inline-block; transition: 0.3s; }
-        .btn-primary:hover { background: #d35400; transform: scale(1.05); }
-        /* Secciones */
-        section { padding: 4rem 0; }
-        h2 { text-align: center; font-size: 2.2rem; margin-bottom: 2rem; }
-        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
-        .card { background: #fff; border-radius: 1rem; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.05); transition: 0.2s; text-align: center; padding: 1.5rem; }
-        .card img { width: 100%; height: 200px; object-fit: cover; border-radius: 1rem; margin-bottom: 1rem; }
-        .precio { font-size: 1.8rem; font-weight: bold; color: #e67e22; margin: 1rem 0; }
-        .testimonio { background: #fef9e6; border-left: 5px solid #e67e22; padding: 1.5rem; margin: 1rem 0; border-radius: 12px; }
-        form { max-width: 600px; margin: 0 auto; background: #f8f9fa; padding: 2rem; border-radius: 1rem; }
-        input, textarea, button { width: 100%; padding: 0.8rem; margin: 0.5rem 0; border: 1px solid #ddd; border-radius: 8px; }
-        button { background: #e67e22; color: white; font-weight: bold; border: none; cursor: pointer; }
-        .whatsapp-float {
-            position: fixed; bottom: 20px; right: 20px; background: #25D366; color: white; width: 60px; height: 60px;
-            border-radius: 50%; text-align: center; font-size: 30px; line-height: 60px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-            z-index: 100; transition: 0.2s;
-        }
-        .whatsapp-float:hover { transform: scale(1.1); background: #128C7E; }
-        footer { background: #1e293b; color: white; text-align: center; padding: 2rem; margin-top: 2rem; }
-        iframe { width: 100%; height: 300px; border: 0; border-radius: 1rem; }
-        @media (max-width: 768px) { .hero { height: 60vh; } .hero-content h1 { font-size: 2rem; } }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Sabores Locales — Cocina tradicional con toque moderno. Reserva tu mesa o pide a domicilio.">
+<title>Sabores Locales | Restaurante</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #100d09;
+  --dark: #1a1510;
+  --card-bg: #1f1a14;
+  --amber: #c97d2e;
+  --amber-light: #e8a04a;
+  --amber-pale: #f5e6cc;
+  --amber-dim: rgba(201,125,46,0.14);
+  --cream: #faf5ed;
+  --warm-white: #f2ebe0;
+  --muted: #9a8870;
+  --border: rgba(201,125,46,0.18);
+  --border-dark: rgba(255,255,255,0.07);
+  --radius: 1.25rem;
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Outfit', sans-serif;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:var(--font-body); background:var(--cream); color:var(--black); overflow-x:hidden; }
+
+/* NAV */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:1.2rem 2.5rem;
+  background:rgba(16,13,9,0.88); backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border-dark);
+}
+.nav-logo {
+  font-family:var(--font-display); font-size:1.45rem; font-weight:700;
+  color:var(--cream); letter-spacing:0.01em;
+}
+.nav-logo em { font-style:italic; color:var(--amber); }
+.nav-links { display:flex; gap:2rem; list-style:none; }
+.nav-links a {
+  text-decoration:none; color:rgba(250,245,237,0.6);
+  font-size:0.84rem; font-weight:500; letter-spacing:0.07em; text-transform:uppercase;
+  transition:color 0.2s;
+}
+.nav-links a:hover { color:var(--amber); }
+.nav-cta {
+  background:var(--amber); color:var(--black);
+  font-size:0.82rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase;
+  padding:0.6rem 1.5rem; border-radius:50px; text-decoration:none;
+  transition:all 0.2s;
+}
+.nav-cta:hover { background:var(--amber-light); }
+
+/* HERO */
+.hero {
+  position:relative; min-height:100vh;
+  display:flex; align-items:flex-end;
+  overflow:hidden;
+}
+.hero-bg {
+  position:absolute; inset:0;
+  background:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&auto=format&q=85') center/cover no-repeat;
+}
+.hero-bg::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(to top, rgba(16,13,9,0.97) 0%, rgba(16,13,9,0.55) 45%, rgba(16,13,9,0.2) 100%);
+}
+.hero-content {
+  position:relative; z-index:1;
+  padding:0 2.5rem 5rem;
+  max-width:1300px; width:100%; margin:0 auto;
+}
+.hero-eyebrow {
+  display:inline-flex; align-items:center; gap:0.75rem;
+  font-size:0.73rem; font-weight:600; letter-spacing:0.18em; text-transform:uppercase;
+  color:var(--amber); margin-bottom:1.5rem;
+  animation:fadeUp 0.9s ease both;
+}
+.hero-eyebrow::before { content:''; width:28px; height:1px; background:var(--amber); }
+
+.hero h1 {
+  font-family:var(--font-display);
+  font-size:clamp(3.2rem, 9vw, 8rem);
+  font-weight:900; line-height:0.95;
+  color:var(--cream); letter-spacing:-0.02em;
+  margin-bottom:1.5rem;
+  animation:fadeUp 0.9s ease 0.1s both;
+}
+.hero h1 em { font-style:italic; color:var(--amber); }
+
+.hero-sub {
+  font-size:1.05rem; font-weight:300; color:rgba(250,245,237,0.65);
+  max-width:480px; line-height:1.75; margin-bottom:2.5rem;
+  animation:fadeUp 0.9s ease 0.2s both;
+}
+
+.hero-btns {
+  display:flex; gap:1rem; flex-wrap:wrap;
+  animation:fadeUp 0.9s ease 0.3s both;
+}
+.btn-amber {
+  background:var(--amber); color:var(--black);
+  font-weight:700; font-size:0.92rem; letter-spacing:0.04em;
+  padding:0.9rem 2.2rem; border-radius:50px;
+  text-decoration:none; transition:all 0.25s;
+  box-shadow:0 8px 28px rgba(201,125,46,0.35);
+}
+.btn-amber:hover { background:var(--amber-light); transform:translateY(-2px); }
+.btn-outline {
+  border:1.5px solid rgba(250,245,237,0.25); color:var(--cream);
+  font-weight:500; font-size:0.92rem;
+  padding:0.9rem 2.2rem; border-radius:50px;
+  text-decoration:none; transition:all 0.25s; background:transparent;
+}
+.btn-outline:hover { border-color:var(--amber); color:var(--amber); }
+
+/* STATS BAR */
+.stats-bar {
+  position:relative; z-index:1;
+  background:var(--dark);
+  border-top:1px solid var(--border-dark);
+  border-bottom:1px solid var(--border-dark);
+}
+.stats-inner {
+  max-width:1300px; margin:0 auto;
+  display:flex; justify-content:space-around; align-items:center;
+  padding:1.8rem 2.5rem; flex-wrap:wrap; gap:1.5rem;
+}
+.stat-item { text-align:center; }
+.stat-num {
+  font-family:var(--font-display);
+  font-size:2.2rem; font-weight:900; color:var(--amber);
+  display:block; line-height:1;
+}
+.stat-label {
+  font-size:0.75rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase;
+  color:var(--muted); margin-top:0.3rem;
+}
+
+/* SECTION */
+.sec-label {
+  font-size:0.72rem; font-weight:600; letter-spacing:0.15em; text-transform:uppercase;
+  color:var(--amber); margin-bottom:0.75rem;
+}
+.sec-title {
+  font-family:var(--font-display);
+  font-size:clamp(2rem,4.5vw,3.2rem); font-weight:700; line-height:1.1;
+  margin-bottom:0.75rem;
+}
+.sec-title em { font-style:italic; color:var(--amber); }
+.sec-sub { color:var(--muted); font-size:0.95rem; font-weight:300; line-height:1.75; }
+
+/* MENÚ */
+.menu-section {
+  position:relative; z-index:1;
+  max-width:1300px; margin:0 auto;
+  padding:6rem 2.5rem;
+}
+.menu-header { margin-bottom:3.5rem; }
+.menu-grid {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;
+}
+
+.menu-card {
+  background:#fff;
+  border:1px solid rgba(201,125,46,0.1);
+  border-radius:var(--radius);
+  overflow:hidden;
+  transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+}
+.menu-card:hover { transform:translateY(-8px); box-shadow:0 24px 48px rgba(16,13,9,0.13); border-color:rgba(201,125,46,0.3); }
+.menu-card-img { width:100%; height:220px; object-fit:cover; display:block; transition:transform 0.4s ease; }
+.menu-card:hover .menu-card-img { transform:scale(1.05); }
+.menu-card-body { padding:1.5rem; }
+.menu-tag {
+  display:inline-block;
+  background:var(--amber-dim); color:var(--amber);
+  font-size:0.7rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;
+  padding:0.22rem 0.7rem; border-radius:50px; margin-bottom:0.75rem;
+}
+.menu-card h3 {
+  font-family:var(--font-display); font-size:1.35rem; font-weight:700;
+  margin-bottom:0.4rem;
+}
+.menu-card p { color:var(--muted); font-size:0.88rem; line-height:1.6; margin-bottom:1rem; }
+.menu-card-footer { display:flex; align-items:center; justify-content:space-between; }
+.menu-price {
+  font-family:var(--font-display); font-size:1.7rem; font-weight:900; color:var(--amber);
+}
+.btn-pedir {
+  background:var(--black); color:var(--cream);
+  font-size:0.8rem; font-weight:600; letter-spacing:0.05em;
+  padding:0.5rem 1.2rem; border-radius:50px;
+  text-decoration:none; transition:all 0.2s;
+}
+.btn-pedir:hover { background:var(--amber); color:var(--black); }
+
+/* AMBIENT SECTION */
+.ambiente {
+  position:relative; z-index:1;
+  background:var(--dark); overflow:hidden;
+}
+.ambiente-inner {
+  max-width:1300px; margin:0 auto;
+  display:grid; grid-template-columns:1fr 1fr;
+  align-items:center; gap:0;
+}
+.ambiente-imgs {
+  display:grid; grid-template-columns:1fr 1fr; grid-template-rows:280px 280px; gap:0;
+}
+.ambiente-img { overflow:hidden; }
+.ambiente-img img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.5s; }
+.ambiente-img:hover img { transform:scale(1.06); }
+.ambiente-img.tall { grid-row:1/3; }
+.ambiente-text { padding:4rem 3.5rem; }
+.ambiente-text .sec-title { color:var(--cream); }
+.ambiente-text .sec-sub { color:#7a6a55; margin-bottom:2rem; }
+.ambiente-features { display:flex; flex-direction:column; gap:1rem; margin-top:2rem; }
+.ambiente-feat {
+  display:flex; align-items:center; gap:1rem;
+  color:#a09070; font-size:0.9rem;
+}
+.feat-icon {
+  width:40px; height:40px; border-radius:50%; flex-shrink:0;
+  background:rgba(201,125,46,0.12); border:1px solid rgba(201,125,46,0.25);
+  display:flex; align-items:center; justify-content:center; font-size:1rem;
+}
+
+/* TESTIMONIOS */
+.testimonios-section {
+  position:relative; z-index:1;
+  background:var(--warm-white);
+  padding:6rem 2.5rem;
+}
+.testi-inner { max-width:1300px; margin:0 auto; }
+.testi-grid {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:1.5rem; margin-top:3rem;
+}
+.testi-card {
+  background:#fff; border-radius:var(--radius);
+  padding:2rem; border:1px solid rgba(201,125,46,0.1);
+  transition:all 0.3s; position:relative;
+}
+.testi-card::before {
+  content:'"'; position:absolute; top:1rem; right:1.5rem;
+  font-family:var(--font-display); font-size:5rem; font-weight:900;
+  color:rgba(201,125,46,0.1); line-height:1;
+}
+.testi-card:hover { transform:translateY(-4px); box-shadow:0 16px 36px rgba(16,13,9,0.09); }
+.testi-stars { color:var(--amber); letter-spacing:0.05em; margin-bottom:1rem; }
+.testi-text {
+  font-size:0.95rem; line-height:1.75; color:#3a2e22; margin-bottom:1.5rem;
+  font-style:italic;
+}
+.testi-author { display:flex; align-items:center; gap:0.75rem; }
+.testi-avatar {
+  width:42px; height:42px; border-radius:50%;
+  background:linear-gradient(135deg, var(--amber-pale), var(--amber));
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-display); font-weight:700; font-size:1.1rem; color:var(--black);
+}
+.testi-name { font-size:0.87rem; font-weight:600; }
+.testi-sub { font-size:0.75rem; color:var(--muted); }
+
+/* RESERVA */
+.reserva-section {
+  position:relative; z-index:1;
+  padding:6rem 2.5rem;
+  max-width:1300px; margin:0 auto;
+  display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start;
+}
+.reserva-img-col { position:relative; }
+.reserva-img {
+  width:100%; aspect-ratio:3/4; object-fit:cover;
+  border-radius:2rem; display:block;
+  box-shadow:0 30px 60px rgba(16,13,9,0.15);
+}
+.reserva-badge {
+  position:absolute; bottom:-1.5rem; right:-1.5rem;
+  background:var(--amber); color:var(--black);
+  border-radius:1rem; padding:1.2rem 1.5rem; text-align:center;
+  box-shadow:0 12px 28px rgba(201,125,46,0.35);
+}
+.reserva-badge strong {
+  font-family:var(--font-display); font-size:2rem; font-weight:900;
+  display:block; line-height:1;
+}
+.reserva-badge span { font-size:0.78rem; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; }
+
+.reserva-form-col { padding-top:1rem; }
+.reserva-form-col .sec-sub { margin-bottom:2.5rem; }
+
+.form-group { margin-bottom:1.1rem; }
+.form-group label {
+  display:block; font-size:0.75rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;
+  color:var(--muted); margin-bottom:0.5rem;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width:100%; background:#fff;
+  border:1.5px solid rgba(201,125,46,0.2); border-radius:0.75rem;
+  padding:0.85rem 1.1rem; color:var(--black);
+  font-family:var(--font-body); font-size:0.9rem;
+  outline:none; transition:border-color 0.2s;
+  -webkit-appearance:none; appearance:none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color:var(--amber); }
+.form-group textarea { resize:none; height:90px; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.btn-form {
+  width:100%; background:var(--amber); color:var(--black);
+  font-family:var(--font-body); font-weight:700; font-size:0.92rem; letter-spacing:0.04em;
+  padding:1rem; border:none; border-radius:50px; cursor:pointer;
+  transition:all 0.25s; margin-top:0.5rem;
+  box-shadow:0 8px 24px rgba(201,125,46,0.3);
+}
+.btn-form:hover { background:var(--amber-light); transform:translateY(-2px); }
+
+/* MAPA */
+.mapa-section {
+  position:relative; z-index:1;
+  background:var(--warm-white); padding:4rem 2.5rem 6rem;
+}
+.mapa-inner { max-width:1300px; margin:0 auto; }
+.mapa-frame {
+  width:100%; height:320px; border:none; border-radius:var(--radius);
+  display:block; box-shadow:0 16px 40px rgba(16,13,9,0.1);
+}
+
+/* FOOTER */
+footer {
+  position:relative; z-index:1;
+  background:var(--black); color:rgba(250,245,237,0.5);
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;
+  padding:2rem 2.5rem; border-top:1px solid var(--border-dark);
+}
+.footer-logo {
+  font-family:var(--font-display); font-size:1.3rem; font-weight:700; color:var(--cream);
+}
+.footer-logo em { color:var(--amber); font-style:italic; }
+.footer-text { font-size:0.8rem; }
+
+/* WA FLOAT */
+.wa-float {
+  position:fixed; bottom:1.5rem; right:1.5rem; z-index:300;
+  width:58px; height:58px; border-radius:50%; background:#25D366;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 8px 24px rgba(37,211,102,0.4);
+  text-decoration:none; color:#fff; transition:all 0.25s;
+  animation:waPop 0.5s ease 1s both;
+}
+.wa-float:hover { transform:scale(1.1); }
+.wa-float svg { width:28px; height:28px; }
+@keyframes waPop { from{opacity:0;transform:scale(0.5)} to{opacity:1;transform:scale(1)} }
+
+/* ANIMATIONS */
+@keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:none} }
+.reveal { opacity:0; transform:translateY(28px); transition:opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity:1; transform:none; }
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .menu-grid { grid-template-columns:repeat(2,1fr); }
+  .testi-grid { grid-template-columns:repeat(2,1fr); }
+  .ambiente-inner { grid-template-columns:1fr; }
+  .ambiente-imgs { grid-template-rows:240px 240px; }
+  .ambiente-text { padding:3rem 2rem; }
+}
+@media(max-width:768px){
+  .nav-links { display:none; }
+  .menu-grid { grid-template-columns:1fr; }
+  .testi-grid { grid-template-columns:1fr; }
+  .reserva-section { grid-template-columns:1fr; gap:3rem; }
+  .reserva-img-col { display:none; }
+  .menu-section, .testimonios-section, .reserva-section, .mapa-section { padding:4rem 1.5rem; }
+  .hero-content { padding:0 1.5rem 4rem; }
+  footer { flex-direction:column; text-align:center; }
+}
+@media(max-width:500px){
+  .form-row { grid-template-columns:1fr; }
+  .stats-inner { gap:1rem; }
+}
+</style>
 </head>
 <body>
 
-<div class="hero">
-    <div class="container hero-content">
-        <h1>🍴 Sabores Locales</h1>
-        <p>Cocina tradicional con un toque moderno · Comida para llevar y reservaciones</p>
-        <a href="#contacto" class="btn-primary"><i class="fas fa-calendar-alt"></i> Reservar mesa</a>
-        <a href="#menu" class="btn-primary" style="background:#2c3e50; margin-left: 10px;">Ver menú</a>
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Sabores <em>Locales</em></div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menú</a></li>
+    <li><a href="#ambiente">Ambiente</a></li>
+    <li><a href="#testimonios">Reseñas</a></li>
+    <li><a href="#reserva">Reservar</a></li>
+  </ul>
+  <a href="#reserva" class="nav-cta">Reservar mesa</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Cocina tradicional · Toque moderno</div>
+    <h1>Sabores que<br><em>enamoran</em></h1>
+    <p class="hero-sub">
+      Platos elaborados con ingredientes frescos y recetas que honran la tradición.
+      Come aquí o llévalo a casa — siempre con el mismo amor.
+    </p>
+    <div class="hero-btns">
+      <a href="#reserva" class="btn-amber">Reservar mesa</a>
+      <a href="#menu" class="btn-outline">Ver el menú</a>
     </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <span class="stat-num">8+</span>
+      <span class="stat-label">Años sirviendo</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">★ 4.9</span>
+      <span class="stat-label">Valoración media</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">30 min</span>
+      <span class="stat-label">Entrega a domicilio</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">100%</span>
+      <span class="stat-label">Ingredientes frescos</span>
+    </div>
+  </div>
 </div>
 
-<section id="menu">
-    <div class="container">
-        <h2>📖 Nuestros platos estrella</h2>
-        <div class="grid-3">
-            <div class="card"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&auto=format" alt="Pasta"><h3>Pasta al Pesto</h3><p>Albahaca fresca, piñones y parmesano.</p><div class="precio">$12.90</div></div>
-            <div class="card"><img src="https://images.unsplash.com/photo-1559847844-5315695dadae?w=400&auto=format" alt="Pizza"><h3>Pizza Margarita</h3><p>Mozzarella, tomate y albahaca.</p><div class="precio">$10.50</div></div>
-            <div class="card"><img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=400&auto=format" alt="Postre"><h3>Tres Leches</h3><p>Esponjoso pastel con crema.</p><div class="precio">$5.90</div></div>
+<!-- MENÚ -->
+<section class="menu-section" id="menu">
+  <div class="menu-header reveal">
+    <div class="sec-label">✦ Platos estrella</div>
+    <h2 class="sec-title">Nuestro <em>menú</em></h2>
+    <p class="sec-sub">Elaborados cada día con ingredientes de temporada. Estos son los favoritos de nuestros comensales.</p>
+  </div>
+  <div class="menu-grid">
+    <!-- Pasta al pesto -->
+    <div class="menu-card reveal">
+      <img class="menu-card-img"
+        src="https://images.unsplash.com/photo-1498579150354-977475b7ea0b?w=600&auto=format&q=85"
+        alt="Pasta al pesto con albahaca fresca">
+      <div class="menu-card-body">
+        <span class="menu-tag">Pasta</span>
+        <h3>Pasta al Pesto</h3>
+        <p>Albahaca fresca de huerto, piñones tostados y parmesano añejado. Pasta artesanal hecha en casa.</p>
+        <div class="menu-card-footer">
+          <span class="menu-price">$12.90</span>
+          <a href="https://wa.me/5359215072?text=Hola%2C%20quiero%20pedir%20Pasta%20al%20Pesto" class="btn-pedir" target="_blank">Pedir →</a>
         </div>
+      </div>
     </div>
-</section>
-
-<section class="testimonios">
-    <div class="container">
-        <h2>📢 Lo que dicen nuestros clientes</h2>
-        <div class="grid-3">
-            <div class="testimonio">⭐️⭐️⭐️⭐️⭐️ "La mejor pasta de la ciudad. Atención rápida y ambiente acogedor." – Laura G.</div>
-            <div class="testimonio">⭐️⭐️⭐️⭐️⭐️ "Pedí a domicilio y llegó en 30 min. Excelente servicio." – Carlos M.</div>
-            <div class="testimonio">⭐️⭐️⭐️⭐️⭐️ "El tres leches es espectacular. Volveré sin duda." – Ana R.</div>
+    <!-- Pizza Margarita -->
+    <div class="menu-card reveal" style="transition-delay:0.1s">
+      <img class="menu-card-img"
+        src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600&auto=format&q=85"
+        alt="Pizza Margarita con mozzarella y albahaca">
+      <div class="menu-card-body">
+        <span class="menu-tag">Pizza</span>
+        <h3>Pizza Margarita</h3>
+        <p>Mozzarella fresca, salsa de tomate San Marzano y albahaca. Masa fermentada 48 horas, horneada en piedra.</p>
+        <div class="menu-card-footer">
+          <span class="menu-price">$10.50</span>
+          <a href="https://wa.me/5359215072?text=Hola%2C%20quiero%20pedir%20Pizza%20Margarita" class="btn-pedir" target="_blank">Pedir →</a>
         </div>
+      </div>
     </div>
-</section>
-
-<section id="paquetes">
-    <div class="container">
-        <h2>💰 Paquetes para tu negocio (ejemplo)</h2>
-        <div class="grid-3">
-            <div class="card"><h3>Básico</h3><p>Landing page con menú digital y WhatsApp.</p><div class="precio">$150</div><button class="btn-primary" style="background:#2c3e50;">Lo quiero</button></div>
-            <div class="card"><h3>Profesional</h3><p>+ Reservas online, galería y mapa interactivo.</p><div class="precio">$250</div><button class="btn-primary">Lo quiero</button></div>
-            <div class="card"><h3>Premium</h3><p>+ SEO local, integración con redes y chat.</p><div class="precio">$380</div><button class="btn-primary">Lo quiero</button></div>
+    <!-- Tres Leches -->
+    <div class="menu-card reveal" style="transition-delay:0.2s">
+      <img class="menu-card-img"
+        src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&auto=format&q=85"
+        alt="Pastel tres leches con crema y fresas">
+      <div class="menu-card-body">
+        <span class="menu-tag">Postre</span>
+        <h3>Tres Leches</h3>
+        <p>Bizcocho esponjoso empapado en leche entera, evaporada y condensada. Cubierto de crema chantilly.</p>
+        <div class="menu-card-footer">
+          <span class="menu-price">$5.90</span>
+          <a href="https://wa.me/5359215072?text=Hola%2C%20quiero%20pedir%20Tres%20Leches" class="btn-pedir" target="_blank">Pedir →</a>
         </div>
+      </div>
     </div>
+  </div>
 </section>
 
-<section id="contacto">
-    <div class="container">
-        <h2>📞 Contáctanos o reserva</h2>
-        <form action="https://formsubmit.co/tu-email@dominio.com" method="POST">
-            <input type="text" name="nombre" placeholder="Tu nombre" required>
-            <input type="email" name="email" placeholder="Correo electrónico" required>
-            <input type="tel" name="telefono" placeholder="Teléfono">
-            <textarea name="mensaje" rows="4" placeholder="¿Cuántas personas? ¿Fecha?"></textarea>
-            <button type="submit">Enviar reserva</button>
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="_next" value="https://tusitio.github.io/gracias.html">
-        </form>
+<!-- AMBIENTE -->
+<section class="ambiente" id="ambiente">
+  <div class="ambiente-inner">
+    <div class="ambiente-imgs">
+      <div class="ambiente-img tall">
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&auto=format&q=85" alt="Interior del restaurante Sabores Locales">
+      </div>
+      <div class="ambiente-img">
+        <img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=600&auto=format&q=85" alt="Platos en mesa del restaurante">
+      </div>
+      <div class="ambiente-img">
+        <img src="https://images.unsplash.com/photo-1544148103-0773bf10d330?w=600&auto=format&q=85" alt="Barra de coctelería del restaurante">
+      </div>
     </div>
+    <div class="ambiente-text reveal">
+      <div class="sec-label">✦ Nuestro espacio</div>
+      <h2 class="sec-title">Un lugar para<br><em>disfrutar</em></h2>
+      <p class="sec-sub">Diseñado para que cada visita sea una experiencia completa. Buena comida, buen ambiente, buena compañía.</p>
+      <div class="ambiente-features">
+        <div class="ambiente-feat"><div class="feat-icon">🍷</div> Carta de vinos y cócteles de autor</div>
+        <div class="ambiente-feat"><div class="feat-icon">🎵</div> Música en vivo los fines de semana</div>
+        <div class="ambiente-feat"><div class="feat-icon">🌿</div> Menú vegano disponible bajo pedido</div>
+        <div class="ambiente-feat"><div class="feat-icon">🚗</div> Estacionamiento gratuito para clientes</div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section>
-    <div class="container">
-        <h2>📍 Dónde estamos</h2>
-        <iframe src="https://maps.google.com/maps?q=Av.%20Siempre%20Viva%20123,%20Ciudad&t=&z=15&ie=UTF8&iwloc=&output=embed" allowfullscreen></iframe>
+<!-- TESTIMONIOS -->
+<section class="testimonios-section" id="testimonios">
+  <div class="testi-inner">
+    <div class="reveal">
+      <div class="sec-label">✦ Reseñas reales</div>
+      <h2 class="sec-title">Lo que dicen<br><em>nuestros clientes</em></h2>
     </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">La mejor pasta de la ciudad, sin exagerar. Atención rápida y ambiente muy acogedor. Ya es mi lugar favorito.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">L</div>
+          <div>
+            <div class="testi-name">Laura G.</div>
+            <div class="testi-sub">Comensal habitual</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal" style="transition-delay:0.1s">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Pedí a domicilio y llegó en 30 minutos, caliente y perfecto. La pizza margarita es una maravilla.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">C</div>
+          <div>
+            <div class="testi-name">Carlos M.</div>
+            <div class="testi-sub">Pedido a domicilio</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal" style="transition-delay:0.2s">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">El tres leches es espectacular. Nunca había probado algo tan bien hecho. Volveré con toda la familia.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">A</div>
+          <div>
+            <div class="testi-name">Ana R.</div>
+            <div class="testi-sub">Mesa para 4</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
+<!-- RESERVA -->
+<section class="reserva-section" id="reserva">
+  <div class="reserva-img-col reveal">
+    <img class="reserva-img"
+      src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&auto=format&q=85"
+      alt="Mesa elegante lista para servir en Sabores Locales">
+    <div class="reserva-badge">
+      <strong>30'</strong>
+      <span>Entrega domicilio</span>
+    </div>
+  </div>
+  <div class="reserva-form-col reveal" style="transition-delay:0.15s">
+    <div class="sec-label">✦ Haz tu reserva</div>
+    <h2 class="sec-title">Reserva tu<br><em>mesa</em></h2>
+    <p class="sec-sub">Completa el formulario y te confirmamos en menos de 2 horas. También puedes escribirnos directamente por WhatsApp.</p>
+    <br>
+    <form action="https://formsubmit.co/tu-email@dominio.com" method="POST">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nombre</label>
+          <input type="text" name="nombre" placeholder="Tu nombre" required>
+        </div>
+        <div class="form-group">
+          <label>Teléfono</label>
+          <input type="tel" name="telefono" placeholder="+53 …">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Correo electrónico</label>
+        <input type="email" name="email" placeholder="tu@correo.com" required>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Fecha</label>
+          <input type="date" name="fecha">
+        </div>
+        <div class="form-group">
+          <label>Personas</label>
+          <select name="personas">
+            <option>1–2 personas</option>
+            <option>3–4 personas</option>
+            <option>5–6 personas</option>
+            <option>Más de 6</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Comentarios</label>
+        <textarea name="mensaje" placeholder="Alergias, celebración especial, pedido a domicilio…"></textarea>
+      </div>
+      <button type="submit" class="btn-form">Confirmar reserva →</button>
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="https://tusitio.github.io/gracias.html">
+    </form>
+  </div>
+</section>
+
+<!-- MAPA -->
+<section class="mapa-section">
+  <div class="mapa-inner">
+    <div class="reveal" style="margin-bottom:2rem;">
+      <div class="sec-label">✦ Ubicación</div>
+      <h2 class="sec-title" style="font-size:1.8rem;">Encuéntranos</h2>
+    </div>
+    <iframe class="mapa-frame"
+      src="https://maps.google.com/maps?q=Av.%20Siempre%20Viva%20123&output=embed"
+      loading="lazy" allowfullscreen></iframe>
+  </div>
+</section>
+
+<!-- FOOTER -->
 <footer>
-    <p>🍽️ Sabores Locales - Todos los derechos reservados | Diseño profesional para restaurantes</p>
+  <div class="footer-logo">Sabores <em>Locales</em></div>
+  <p class="footer-text">© 2025 · Todos los derechos reservados · Diseño por <strong style="color:var(--amber)">César & Andie</strong></p>
+  <p class="footer-text">🍽️ Lun–Dom · 12:00 – 22:00</p>
 </footer>
 
-<a href="https://wa.me/521234567890?text=Hola%2C%20quiero%20hacer%20una%20reserva%20en%20Sabores%20Locales" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+<!-- WA FLOAT -->
+<a href="https://wa.me/5359215072?text=Hola%2C%20quiero%20hacer%20una%20reserva%20en%20Sabores%20Locales"
+   class="wa-float" target="_blank" rel="noopener" title="Reservar por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
 
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
 </body>
 </html>

@@ -1,92 +1,648 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mecánico Express - Reparación 24/7</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Inter', system-ui, sans-serif; background: #f4f6f9; color: #1f2937; }
-        .hero-meca {
-            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=1600&auto=format');
-            background-size: cover; background-position: center; color: white; text-align: center; padding: 5rem 1rem;
-        }
-        .hero-meca h1 { font-size: 3rem; }
-        .btn-emergencia { background: #dc2626; color: white; padding: 1rem 2rem; border-radius: 50px; font-weight: bold; text-decoration: none; display: inline-block; margin: 1rem; transition: 0.3s; }
-        .btn-emergencia:hover { background: #b91c1c; transform: scale(1.05); }
-        .container { max-width: 1200px; margin: auto; padding: 2rem 1.5rem; }
-        .servicios-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap: 1.5rem; margin-top: 2rem; }
-        .servicio-meca { background: white; border-radius: 1rem; padding: 1.5rem; text-align: center; box-shadow: 0 10px 15px -5px rgba(0,0,0,0.05); border-left: 5px solid #dc2626; }
-        .precio-meca { font-size: 1.6rem; font-weight: bold; color: #dc2626; margin: 0.5rem 0; }
-        .testimonio-meca { background: #eef2ff; padding: 1rem; border-radius: 1rem; margin: 1rem; }
-        .whatsapp-float { position: fixed; bottom: 20px; right: 20px; background: #25D366; width: 60px; height: 60px; border-radius: 50%; text-align: center; font-size: 30px; line-height: 60px; color: white; z-index: 99; }
-        footer { background: #111827; color: #9ca3af; text-align: center; padding: 2rem; margin-top: 3rem; }
-        form { background: white; border-radius: 1rem; padding: 2rem; margin-top: 2rem; }
-        input, textarea, button { width: 100%; padding: 0.8rem; margin: 0.5rem 0; border-radius: 0.5rem; border: 1px solid #d1d5db; }
-        button { background: #dc2626; color: white; font-weight: bold; border: none; cursor: pointer; }
-        iframe { width: 100%; height: 300px; border-radius: 1rem; }
-        @media (max-width: 700px) { .hero-meca h1 { font-size: 2rem; } }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mecánico Express — Reparación 24/7, diagnóstico por computadora, servicio a domicilio. Taller especializado con los mejores precios.">
+<title>Mecánico Express | Taller 24/7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #0a0c10;
+  --dark: #11151c;
+  --card-bg: #161c24;
+  --red: #dc2626;
+  --red-dark: #b91c1c;
+  --red-glow: rgba(220,38,38,0.25);
+  --red-dim: rgba(220,38,38,0.12);
+  --silver: #e2e8f0;
+  --gray-light: #94a3b8;
+  --gray-muted: #64748b;
+  --border: rgba(255,255,255,0.08);
+  --border-light: rgba(220,38,38,0.2);
+  --radius: 1.25rem;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:var(--font-body); background:var(--black); color:var(--silver); overflow-x:hidden; }
+
+/* NAV */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:1.2rem 2.5rem;
+  background:rgba(10,12,16,0.92); backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo {
+  font-family:var(--font-display); font-size:1.45rem; font-weight:700;
+  color:var(--silver); letter-spacing:-0.02em;
+}
+.nav-logo span { color:var(--red); }
+.nav-links { display:flex; gap:2rem; list-style:none; }
+.nav-links a {
+  text-decoration:none; color:rgba(226,232,240,0.55);
+  font-size:0.82rem; font-weight:600; letter-spacing:0.06em; text-transform:uppercase;
+  transition:color 0.2s;
+}
+.nav-links a:hover { color:var(--red); }
+.nav-cta {
+  background:var(--red); color:white;
+  font-size:0.82rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase;
+  padding:0.6rem 1.5rem; border-radius:50px; text-decoration:none;
+  transition:all 0.2s; box-shadow:0 0 12px var(--red-glow);
+}
+.nav-cta:hover { background:var(--red-dark); transform:scale(0.98); }
+
+/* HERO */
+.hero {
+  position:relative; min-height:100vh;
+  display:flex; align-items:flex-end;
+  overflow:hidden;
+}
+.hero-bg {
+  position:absolute; inset:0;
+  background:url('https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=1600&auto=format&q=85') center/cover no-repeat;
+}
+.hero-bg::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(to top, rgba(10,12,16,0.98) 0%, rgba(10,12,16,0.7) 45%, rgba(10,12,16,0.3) 100%);
+}
+.hero-content {
+  position:relative; z-index:1;
+  padding:0 2.5rem 5rem;
+  max-width:1300px; width:100%; margin:0 auto;
+}
+.hero-eyebrow {
+  display:inline-flex; align-items:center; gap:0.75rem;
+  font-size:0.73rem; font-weight:700; letter-spacing:0.18em; text-transform:uppercase;
+  color:var(--red); margin-bottom:1.5rem;
+  animation:fadeUp 0.9s ease both;
+}
+.hero-eyebrow::before { content:''; width:32px; height:2px; background:var(--red); }
+
+.hero h1 {
+  font-family:var(--font-display);
+  font-size:clamp(3rem, 9vw, 7.5rem);
+  font-weight:800; line-height:1;
+  color:white; letter-spacing:-0.03em;
+  margin-bottom:1.5rem;
+  animation:fadeUp 0.9s ease 0.1s both;
+}
+.hero h1 span { color:var(--red); }
+
+.hero-sub {
+  font-size:1.05rem; font-weight:400; color:rgba(226,232,240,0.7);
+  max-width:520px; line-height:1.7; margin-bottom:2.5rem;
+  animation:fadeUp 0.9s ease 0.2s both;
+}
+
+.hero-btns {
+  display:flex; gap:1rem; flex-wrap:wrap;
+  animation:fadeUp 0.9s ease 0.3s both;
+}
+.btn-red {
+  background:var(--red); color:white;
+  font-weight:700; font-size:0.92rem; letter-spacing:0.04em;
+  padding:0.9rem 2.2rem; border-radius:50px;
+  text-decoration:none; transition:all 0.25s;
+  box-shadow:0 8px 28px var(--red-glow);
+}
+.btn-red:hover { background:var(--red-dark); transform:translateY(-2px); }
+.btn-outline {
+  border:1.5px solid rgba(226,232,240,0.25); color:var(--silver);
+  font-weight:600; font-size:0.92rem;
+  padding:0.9rem 2.2rem; border-radius:50px;
+  text-decoration:none; transition:all 0.25s; background:transparent;
+}
+.btn-outline:hover { border-color:var(--red); color:var(--red); }
+
+/* STATS BAR */
+.stats-bar {
+  position:relative; z-index:1;
+  background:var(--dark);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.stats-inner {
+  max-width:1300px; margin:0 auto;
+  display:flex; justify-content:space-around; align-items:center;
+  padding:1.8rem 2.5rem; flex-wrap:wrap; gap:1.5rem;
+}
+.stat-item { text-align:center; }
+.stat-num {
+  font-family:var(--font-display);
+  font-size:2.2rem; font-weight:800; color:var(--red);
+  display:block; line-height:1;
+}
+.stat-label {
+  font-size:0.72rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;
+  color:var(--gray-muted); margin-top:0.3rem;
+}
+
+/* SERVICIOS */
+.servicios-section {
+  position:relative; z-index:1;
+  max-width:1300px; margin:0 auto;
+  padding:6rem 2.5rem;
+}
+.servicios-header { margin-bottom:3.5rem; }
+.sec-label {
+  font-size:0.72rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase;
+  color:var(--red); margin-bottom:0.75rem;
+}
+.sec-title {
+  font-family:var(--font-display);
+  font-size:clamp(2rem,4.5vw,3.2rem); font-weight:700; line-height:1.1;
+  margin-bottom:0.75rem;
+}
+.sec-title span { color:var(--red); }
+.sec-sub { color:var(--gray-muted); font-size:0.95rem; font-weight:400; line-height:1.75; }
+
+.servicios-grid {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;
+}
+
+.servicio-card {
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:2rem 1.5rem;
+  transition:all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  position:relative;
+  overflow:hidden;
+}
+.servicio-card::before {
+  content:''; position:absolute; top:0; left:0; width:100%; height:3px;
+  background:var(--red); transform:scaleX(0); transform-origin:left;
+  transition:transform 0.3s;
+}
+.servicio-card:hover { transform:translateY(-8px); border-color:var(--border-light); }
+.servicio-card:hover::before { transform:scaleX(1); }
+.servicio-icon {
+  font-size:2.8rem; margin-bottom:1rem;
+}
+.servicio-card h3 {
+  font-family:var(--font-display); font-size:1.4rem; font-weight:700;
+  margin-bottom:0.5rem; color:white;
+}
+.servicio-card p { color:var(--gray-light); font-size:0.88rem; line-height:1.6; margin-bottom:1rem; }
+.servicio-precio {
+  font-family:var(--font-display); font-size:1.4rem; font-weight:800; color:var(--red);
+  margin-bottom:0.25rem;
+}
+.servicio-nota { font-size:0.7rem; color:var(--gray-muted); }
+.btn-servicio {
+  display:inline-block; margin-top:1.2rem;
+  color:var(--red); font-size:0.8rem; font-weight:700; text-decoration:none;
+  transition:color 0.2s;
+}
+.btn-servicio:hover { color:white; }
+
+/* EMERGENCIA */
+.emergencia-section {
+  position:relative; z-index:1;
+  background:linear-gradient(135deg, var(--dark) 0%, #0f131a 100%);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:4rem 2.5rem;
+}
+.emergencia-inner {
+  max-width:1300px; margin:0 auto;
+  display:flex; align-items:center; justify-content:space-between;
+  flex-wrap:wrap; gap:2rem;
+}
+.emergencia-text h2 {
+  font-family:var(--font-display); font-size:clamp(1.6rem,4vw,2.4rem);
+  font-weight:700; margin-bottom:0.5rem;
+}
+.emergencia-text h2 span { color:var(--red); }
+.emergencia-text p { color:var(--gray-muted); }
+.btn-emergencia {
+  background:var(--red); color:white;
+  font-size:1rem; font-weight:800; letter-spacing:0.04em;
+  padding:1rem 2.5rem; border-radius:50px;
+  text-decoration:none; transition:all 0.25s;
+  box-shadow:0 0 20px var(--red-glow);
+  display:inline-flex; align-items:center; gap:0.5rem;
+}
+.btn-emergencia:hover { background:var(--red-dark); transform:scale(1.02); }
+
+/* TESTIMONIOS */
+.testimonios-section {
+  position:relative; z-index:1;
+  background:var(--black);
+  padding:6rem 2.5rem;
+}
+.testi-inner { max-width:1300px; margin:0 auto; }
+.testi-grid {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:1.5rem; margin-top:3rem;
+}
+.testi-card {
+  background:var(--card-bg); border-radius:var(--radius);
+  padding:2rem; border:1px solid var(--border);
+  transition:all 0.3s;
+}
+.testi-card:hover { transform:translateY(-4px); border-color:var(--border-light); }
+.testi-stars { color:var(--red); letter-spacing:0.05em; margin-bottom:1rem; font-size:1rem; }
+.testi-text {
+  font-size:0.93rem; line-height:1.7; color:var(--gray-light);
+  margin-bottom:1.5rem;
+}
+.testi-author { display:flex; align-items:center; gap:0.75rem; }
+.testi-avatar {
+  width:42px; height:42px; border-radius:50%;
+  background:linear-gradient(135deg, var(--red-dim), var(--red-dark));
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-display); font-weight:700; font-size:1rem; color:var(--red);
+}
+.testi-name { font-size:0.87rem; font-weight:600; color:white; }
+.testi-sub { font-size:0.72rem; color:var(--gray-muted); }
+
+/* PRESUPUESTO */
+.presupuesto-section {
+  position:relative; z-index:1;
+  padding:6rem 2.5rem;
+  max-width:1300px; margin:0 auto;
+  display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start;
+}
+.presupuesto-img-col { position:relative; }
+.presupuesto-img {
+  width:100%; aspect-ratio:4/3; object-fit:cover;
+  border-radius:2rem; display:block;
+  box-shadow:0 30px 60px rgba(0,0,0,0.4);
+  border:1px solid var(--border);
+}
+.presupuesto-badge {
+  position:absolute; bottom:-1.5rem; left:-1.5rem;
+  background:var(--red); color:white;
+  border-radius:1rem; padding:1rem 1.5rem; text-align:center;
+  box-shadow:0 12px 28px var(--red-glow);
+}
+.presupuesto-badge strong {
+  font-family:var(--font-display); font-size:1.6rem; font-weight:800;
+  display:block; line-height:1;
+}
+.presupuesto-badge span { font-size:0.7rem; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; }
+
+.form-group { margin-bottom:1.1rem; }
+.form-group label {
+  display:block; font-size:0.72rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;
+  color:var(--gray-muted); margin-bottom:0.5rem;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width:100%; background:var(--card-bg);
+  border:1.5px solid var(--border); border-radius:0.75rem;
+  padding:0.85rem 1.1rem; color:var(--silver);
+  font-family:var(--font-body); font-size:0.9rem;
+  outline:none; transition:border-color 0.2s;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color:var(--red); }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.btn-form {
+  width:100%; background:var(--red); color:white;
+  font-family:var(--font-body); font-weight:700; font-size:0.92rem;
+  padding:1rem; border:none; border-radius:50px; cursor:pointer;
+  transition:all 0.25s; margin-top:0.5rem;
+  box-shadow:0 8px 24px var(--red-glow);
+}
+.btn-form:hover { background:var(--red-dark); transform:translateY(-2px); }
+
+/* MAPA */
+.mapa-section {
+  position:relative; z-index:1;
+  background:var(--dark); padding:4rem 2.5rem 6rem;
+}
+.mapa-inner { max-width:1300px; margin:0 auto; }
+.mapa-frame {
+  width:100%; height:320px; border:none; border-radius:var(--radius);
+  display:block; box-shadow:0 16px 40px rgba(0,0,0,0.3);
+}
+
+/* FOOTER */
+footer {
+  background:var(--dark); color:var(--gray-muted);
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;
+  padding:2rem 2.5rem; border-top:1px solid var(--border);
+}
+.footer-logo {
+  font-family:var(--font-display); font-size:1.3rem; font-weight:700; color:var(--silver);
+}
+.footer-logo span { color:var(--red); }
+.footer-text { font-size:0.8rem; }
+
+/* WA FLOAT */
+.wa-float {
+  position:fixed; bottom:1.5rem; right:1.5rem; z-index:300;
+  width:58px; height:58px; border-radius:50%; background:#25D366;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 8px 24px rgba(37,211,102,0.4);
+  text-decoration:none; color:#fff; transition:all 0.25s;
+  animation:waPop 0.5s ease 1s both;
+}
+.wa-float:hover { transform:scale(1.1); }
+@keyframes waPop { from{opacity:0;transform:scale(0.5)} to{opacity:1;transform:scale(1)} }
+
+/* ANIMATIONS */
+@keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:none} }
+.reveal { opacity:0; transform:translateY(28px); transition:opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity:1; transform:none; }
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .servicios-grid { grid-template-columns:repeat(2,1fr); }
+  .testi-grid { grid-template-columns:repeat(2,1fr); }
+  .presupuesto-section { grid-template-columns:1fr; gap:3rem; }
+  .presupuesto-img-col { max-width:500px; margin:0 auto; }
+}
+@media(max-width:768px){
+  .nav-links { display:none; }
+  .servicios-grid { grid-template-columns:1fr; }
+  .testi-grid { grid-template-columns:1fr; }
+  .servicios-section, .testimonios-section, .presupuesto-section, .mapa-section { padding:4rem 1.5rem; }
+  .hero-content { padding:0 1.5rem 4rem; }
+  .emergencia-inner { flex-direction:column; text-align:center; }
+  footer { flex-direction:column; text-align:center; }
+}
+@media(max-width:500px){
+  .form-row { grid-template-columns:1fr; }
+  .stats-inner { gap:1rem; }
+}
+</style>
 </head>
 <body>
 
-<div class="hero-meca">
-    <h1>🔧 Mecánico Express</h1>
-    <p>Diagnóstico en 30 min · Servicio a domicilio · Urgencias 24/7</p>
-    <a href="https://wa.me/521234567890?text=Necesito%20ayuda%20mecánica%20URGENTE" class="btn-emergencia"><i class="fas fa-phone-alt"></i> LLAMADA DE EMERGENCIA</a>
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Mecánico<span>Express</span></div>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#testimonios">Reseñas</a></li>
+    <li><a href="#presupuesto">Presupuesto</a></li>
+    <li><a href="#mapa">Ubicación</a></li>
+  </ul>
+  <a href="#presupuesto" class="nav-cta">Solicitar presupuesto</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Servicio 24/7 · Diagnóstico en 30 min</div>
+    <h1>Tu auto en<br><span>buenas manos</span></h1>
+    <p class="hero-sub">
+      Mecánicos certificados, repuestos originales y atención inmediata. 
+      Servicio a domicilio o en nuestro taller, sin letras chiquitas.
+    </p>
+    <div class="hero-btns">
+      <a href="#presupuesto" class="btn-red">Solicitar presupuesto</a>
+      <a href="#servicios" class="btn-outline">Ver servicios</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <span class="stat-num">15+</span>
+      <span class="stat-label">Años de experiencia</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">★ 4.8</span>
+      <span class="stat-label">Calificación promedio</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">30 min</span>
+      <span class="stat-label">Diagnóstico exprés</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">24/7</span>
+      <span class="stat-label">Emergencias</span>
+    </div>
+  </div>
 </div>
 
-<section class="container">
-    <h2 style="text-align:center;">⚙️ Nuestros servicios</h2>
-    <div class="servicios-grid">
-        <div class="servicio-meca"><i class="fas fa-oil-can fa-2x"></i><h3>Cambio de aceite</h3><div class="precio-meca">$35</div></div>
-        <div class="servicio-meca"><i class="fas fa-car-battery fa-2x"></i><h3>Batería / alternador</h3><div class="precio-meca">$80+</div></div>
-        <div class="servicio-meca"><i class="fas fa-tools fa-2x"></i><h3>Frenos y suspensión</h3><div class="precio-meca">$150</div></div>
-        <div class="servicio-meca"><i class="fas fa-truck-pickup fa-2x"></i><h3>Diagnóstico computarizado</h3><div class="precio-meca">$25</div></div>
+<!-- SERVICIOS -->
+<section class="servicios-section" id="servicios">
+  <div class="servicios-header reveal">
+    <div class="sec-label">✦ Lo que hacemos</div>
+    <h2 class="sec-title">Servicios <span>especializados</span></h2>
+    <p class="sec-sub">Diagnóstico preciso, reparación rápida y precios claros. Sin sorpresas, solo soluciones.</p>
+  </div>
+  <div class="servicios-grid">
+    <div class="servicio-card reveal">
+      <div class="servicio-icon">🔧</div>
+      <h3>Diagnóstico computarizado</h3>
+      <p>Escaneo completo del sistema electrónico del vehículo. Detectamos fallas ocultas en minutos.</p>
+      <div class="servicio-precio">$25</div>
+      <div class="servicio-nota">incluye reporte detallado</div>
+      <a href="https://wa.me/5359215072?text=Necesito%20diagnóstico%20computarizado" class="btn-servicio">Agendar →</a>
     </div>
+    <div class="servicio-card reveal" style="transition-delay:0.1s">
+      <div class="servicio-icon">⚙️</div>
+      <h3>Cambio de aceite y filtros</h3>
+      <p>Aceite sintético o semisintético, filtro de calidad. Mantenimiento preventivo al mejor precio.</p>
+      <div class="servicio-precio">$35</div>
+      <div class="servicio-nota">incluye revisión básica</div>
+      <a href="https://wa.me/5359215072?text=Quiero%20cambio%20de%20aceite" class="btn-servicio">Agendar →</a>
+    </div>
+    <div class="servicio-card reveal" style="transition-delay:0.2s">
+      <div class="servicio-icon">🔋</div>
+      <h3>Sistema eléctrico y batería</h3>
+      <p>Alternador, motor de arranque, batería. Diagnóstico y reparación de fallos eléctricos.</p>
+      <div class="servicio-precio">$80+</div>
+      <div class="servicio-nota">presupuesto sin compromiso</div>
+      <a href="https://wa.me/5359215072?text=Problema%20eléctrico%20en%20mi%20auto" class="btn-servicio">Agendar →</a>
+    </div>
+    <div class="servicio-card reveal">
+      <div class="servicio-icon">🛞</div>
+      <h3>Frenos y suspensión</h3>
+      <p>Pastillas, discos, amortiguadores, rótulas. Frenado seguro y manejo estable.</p>
+      <div class="servicio-precio">$150</div>
+      <div class="servicio-nota">mano de obra + repuestos</div>
+      <a href="https://wa.me/5359215072?text=Revisión%20de%20frenos" class="btn-servicio">Agendar →</a>
+    </div>
+    <div class="servicio-card reveal" style="transition-delay:0.1s">
+      <div class="servicio-icon">🌡️</div>
+      <h3>Sistema de enfriamiento</h3>
+      <p>Radiador, termostato, bomba de agua. Evita el sobrecalentamiento del motor.</p>
+      <div class="servicio-precio">$90</div>
+      <div class="servicio-nota">diagnóstico incluido</div>
+      <a href="https://wa.me/5359215072?text=Mi%20auto%20se%20calienta" class="btn-servicio">Agendar →</a>
+    </div>
+    <div class="servicio-card reveal" style="transition-delay:0.2s">
+      <div class="servicio-icon">🔄</div>
+      <h3>Servicio a domicilio</h3>
+      <p>Vamos hasta tu casa u oficina. Revisión y reparaciones menores sin mover tu auto.</p>
+      <div class="servicio-precio">$40+</div>
+      <div class="servicio-nota">mismo diagnóstico</div>
+      <a href="https://wa.me/5359215072?text=Necesito%20servicio%20a%20domicilio" class="btn-servicio">Agendar →</a>
+    </div>
+  </div>
 </section>
 
-<section class="container">
-    <h2 style="text-align:center;">🛞 Lo que dicen nuestros clientes</h2>
-    <div class="servicios-grid">
-        <div class="testimonio-meca">⭐⭐⭐⭐⭐ "Llegaron en 20 minutos con la grúa, solucionaron mi problema rápido." – Javier T.</div>
-        <div class="testimonio-meca">⭐⭐⭐⭐⭐ "Honestos y profesionales. Me explicaron cada pieza que cambiaron." – Rocío M.</div>
-        <div class="testimonio-meca">⭐⭐⭐⭐⭐ "Atención 24/7, me salvaron un domingo en la madrugada." – Sebastián L.</div>
+<!-- EMERGENCIA -->
+<section class="emergencia-section">
+  <div class="emergencia-inner">
+    <div class="emergencia-text">
+      <h2>¿Emergencia <span>mecánica?</span></h2>
+      <p>Atendemos 24/7, los 365 días del año. No te quedes varado.</p>
     </div>
+    <a href="https://wa.me/5359215072?text=URGENTE%20-%20Necesito%20ayuda%20mecánica%20AHORA" class="btn-emergencia">
+      🚨 Llamada de emergencia
+    </a>
+  </div>
 </section>
 
-<section class="container">
-    <h2 style="text-align:center;">💰 Paquetes para tu taller (si eres dueño)</h2>
-    <div class="servicios-grid">
-        <div class="servicio-meca"><h3>Básico</h3><p>Landing con servicios y botón de WhatsApp</p><div class="precio-meca">$140</div></div>
-        <div class="servicio-meca"><h3>Profesional</h3><p>+ Formulario de cotización y mapa</p><div class="precio-meca">$240</div></div>
-        <div class="servicio-meca"><h3>Premium</h3><p>+ Botón de emergencia destacado y SEO local</p><div class="precio-meca">$390</div></div>
+<!-- TESTIMONIOS -->
+<section class="testimonios-section" id="testimonios">
+  <div class="testi-inner">
+    <div class="reveal">
+      <div class="sec-label">✦ Lo que dicen</div>
+      <h2 class="sec-title">Confianza <span>que respalda</span></h2>
     </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Llegaron en 20 minutos con la grúa, diagnosticaron rápido y solucionaron la falla el mismo día. Recomendados.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">J</div>
+          <div>
+            <div class="testi-name">Javier T.</div>
+            <div class="testi-sub">Atención de emergencia</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal" style="transition-delay:0.1s">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Honestos y profesionales. Me explicaron cada pieza que cambiaron y los precios justos. Volveré siempre.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">R</div>
+          <div>
+            <div class="testi-name">Rocío M.</div>
+            <div class="testi-sub">Cliente recurrente</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal" style="transition-delay:0.2s">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Me salvaron un domingo en la madrugada. Servicio a domicilio rápido y eficiente. Muy agradecido.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">S</div>
+          <div>
+            <div class="testi-name">Sebastián L.</div>
+            <div class="testi-sub">Urgencia 24/7</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="container">
-    <h2 style="text-align:center;">📝 Solicita presupuesto sin compromiso</h2>
+<!-- PRESUPUESTO -->
+<section class="presupuesto-section" id="presupuesto">
+  <div class="presupuesto-img-col reveal">
+    <img class="presupuesto-img"
+      src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=700&auto=format&q=85"
+      alt="Mecánico revisando motor en taller profesional">
+    <div class="presupuesto-badge">
+      <strong>30'</strong>
+      <span>Diagnóstico rápido</span>
+    </div>
+  </div>
+  <div class="presupuesto-form-col reveal" style="transition-delay:0.15s">
+    <div class="sec-label">✦ Sin compromiso</div>
+    <h2 class="sec-title">Solicita tu <span>presupuesto</span></h2>
+    <p class="sec-sub">Cuéntanos qué problema tiene tu auto y te respondemos en menos de 2 horas.</p>
+    <br>
     <form action="https://formsubmit.co/tu-email@dominio.com" method="POST">
-        <input type="text" name="nombre" placeholder="Nombre y auto" required>
-        <input type="tel" name="telefono" placeholder="Teléfono" required>
-        <textarea name="problema" rows="3" placeholder="Describe la falla..."></textarea>
-        <button type="submit">Enviar y recibir presupuesto</button>
-        <input type="hidden" name="_next" value="https://tusitio.github.io/gracias.html">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nombre</label>
+          <input type="text" name="nombre" placeholder="Tu nombre" required>
+        </div>
+        <div class="form-group">
+          <label>Teléfono</label>
+          <input type="tel" name="telefono" placeholder="+53 …" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Auto (marca/modelo/año)</label>
+          <input type="text" name="auto" placeholder="Ej: Toyota Corolla 2018">
+        </div>
+        <div class="form-group">
+          <label>Servicio requerido</label>
+          <select name="servicio">
+            <option>Diagnóstico computarizado</option>
+            <option>Cambio de aceite</option>
+            <option>Sistema eléctrico</option>
+            <option>Frenos y suspensión</option>
+            <option>Sistema de enfriamiento</option>
+            <option>Servicio a domicilio</option>
+            <option>Otro / No estoy seguro</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Describe el problema</label>
+        <textarea name="problema" rows="3" placeholder="¿Qué falla presenta? ¿Desde cuándo?"></textarea>
+      </div>
+      <button type="submit" class="btn-form">Enviar y recibir presupuesto →</button>
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="https://tusitio.github.io/gracias.html">
     </form>
+  </div>
 </section>
 
-<section class="container">
-    <h2 style="text-align:center;">📍 Taller central</h2>
-    <iframe src="https://maps.google.com/maps?q=Ruta%20Nacional%20N°%20500%2C%20Esquina%20Garaje&output=embed" allowfullscreen></iframe>
-    <p style="text-align:center; margin-top:1rem;"><i class="fas fa-clock"></i> Abierto 24 horas, los 365 días del año.</p>
+<!-- MAPA -->
+<section class="mapa-section" id="mapa">
+  <div class="mapa-inner">
+    <div class="reveal" style="margin-bottom:2rem;">
+      <div class="sec-label">✦ Dónde estamos</div>
+      <h2 class="sec-title" style="font-size:1.8rem;">Taller central</h2>
+    </div>
+    <iframe class="mapa-frame"
+      src="https://maps.google.com/maps?q=Ruta%20Nacional%20N°%20500%2C%20Esquina%20Garaje&output=embed"
+      loading="lazy" allowfullscreen></iframe>
+    <p style="text-align:center; margin-top:1rem; color:var(--gray-muted); font-size:0.8rem;">
+      ⏰ Abierto 24 horas, los 365 días del año. Emergencias sin cita previa.
+    </p>
+  </div>
 </section>
 
+<!-- FOOTER -->
 <footer>
-    <p>🔩 Mecánico Express - Confianza y velocidad para tu vehículo. ¡Llámanos ya!</p>
+  <div class="footer-logo">Mecánico<span>Express</span></div>
+  <p class="footer-text">© 2025 · Confianza y velocidad para tu vehículo · Diseño por <strong style="color:var(--red)">César</strong></p>
+  <p class="footer-text">🔧 Diagnóstico en 30 min · Presupuesto sin compromiso</p>
 </footer>
 
-<a href="https://wa.me/521234567890?text=Necesito%20un%20mecánico%20urgente" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+<!-- WA FLOAT -->
+<a href="https://wa.me/5359215072?text=Hola%2C%20necesito%20ayuda%20mecánica"
+   class="wa-float" target="_blank" rel="noopener" title="Contactar por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
 
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
 </body>
 </html>
