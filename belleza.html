@@ -29,14 +29,12 @@
 html { scroll-behavior:smooth; }
 body { font-family:var(--font-body); background:var(--cream); color:var(--charcoal); overflow-x:hidden; }
 
-/* TEXTURE */
 body::after {
   content:'';
   position:fixed; inset:0; pointer-events:none; z-index:0;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
 }
 
-/* NAV */
 nav {
   position:fixed; top:0; left:0; right:0; z-index:100;
   display:flex; align-items:center; justify-content:space-between;
@@ -60,9 +58,7 @@ nav {
   transition:all 0.2s;
 }
 .nav-cta:hover { background:var(--rose-deep); transform:scale(1.03); }
-.nav-mobile-btn { display:none; }
 
-/* HERO */
 .hero {
   position:relative; z-index:1;
   min-height:100vh;
@@ -118,7 +114,6 @@ nav {
 }
 .btn-ghost:hover { border-color:var(--rose); color:var(--rose); }
 
-/* HERO VISUAL */
 .hero-visual {
   position:relative;
   animation:fadeRight 1s ease 0.2s both;
@@ -148,7 +143,6 @@ nav {
 }
 .hero-badge-float strong { color:var(--rose); font-style:normal; display:block; font-size:1.2rem; }
 
-/* STRIP */
 .strip {
   position:relative; z-index:1;
   background:var(--rose);
@@ -163,7 +157,6 @@ nav {
 }
 .strip-dot { font-size:1.2rem; }
 
-/* GALERÍA */
 .galeria {
   position:relative; z-index:1;
   max-width:1300px; margin:0 auto;
@@ -209,7 +202,6 @@ nav {
   font-size:1.1rem; font-style:italic;
 }
 
-/* SERVICIOS */
 .servicios {
   position:relative; z-index:1;
   background:var(--warm);
@@ -244,7 +236,6 @@ nav {
   font-family:var(--font-display); font-size:2rem; font-weight:700; color:var(--rose);
 }
 
-/* TESTIMONIOS */
 .testimonios {
   position:relative; z-index:1;
   max-width:1300px; margin:0 auto;
@@ -275,7 +266,6 @@ nav {
 .testi-name { font-size:0.85rem; font-weight:600; }
 .testi-sub { font-size:0.75rem; color:var(--muted); }
 
-/* CITA */
 .cita-section {
   position:relative; z-index:1;
   background:var(--charcoal);
@@ -332,7 +322,6 @@ nav {
 }
 .btn-form:hover { background:var(--rose-deep); transform:translateY(-2px); }
 
-/* MAPA */
 .mapa-section {
   position:relative; z-index:1;
   max-width:1300px; margin:0 auto;
@@ -344,7 +333,6 @@ nav {
   box-shadow:0 20px 40px rgba(30,20,20,0.1);
 }
 
-/* FOOTER */
 footer {
   position:relative; z-index:1;
   background:var(--dark);
@@ -367,7 +355,6 @@ footer {
 }
 .social-btn:hover { background:var(--rose); color:#fff; }
 
-/* WHATSAPP FLOAT */
 .wa-float {
   position:fixed; bottom:1.5rem; right:1.5rem; z-index:200;
   width:58px; height:58px; border-radius:50%;
@@ -382,7 +369,6 @@ footer {
 .wa-float svg { width:28px; height:28px; }
 @keyframes waPop { from{opacity:0;transform:scale(0.5)} to{opacity:1;transform:scale(1)} }
 
-/* ANIMATIONS */
 @keyframes fadeLeft { from{opacity:0;transform:translateX(-28px)} to{opacity:1;transform:none} }
 @keyframes fadeRight { from{opacity:0;transform:translateX(28px)} to{opacity:1;transform:none} }
 @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:none} }
@@ -390,7 +376,6 @@ footer {
 .reveal { opacity:0; transform:translateY(28px); transition:opacity 0.7s ease, transform 0.7s ease; }
 .reveal.visible { opacity:1; transform:none; }
 
-/* RESPONSIVE */
 @media(max-width:1024px){
   .gallery-grid { grid-template-columns:repeat(2,1fr); }
   .gallery-item.big { grid-column:1/3; grid-row:auto; }
@@ -418,7 +403,6 @@ footer {
 </head>
 <body>
 
-<!-- NAV -->
 <nav>
   <div class="nav-logo">Salón <em>Glamour</em></div>
   <ul class="nav-links">
@@ -430,7 +414,6 @@ footer {
   <a href="#cita" class="nav-cta">Reservar cita</a>
 </nav>
 
-<!-- HERO -->
 <section class="hero">
   <div class="hero-text">
     <div class="hero-eyebrow">Estilistas profesionales</div>
@@ -445,20 +428,12 @@ footer {
     </div>
   </div>
   <div class="hero-visual">
-    <img class="hero-img-main"
-      src="https://images.unsplash.com/photo-1560869713-7d0a29430803?w=700&auto=format&q=85"
-      alt="Estilista profesional trabajando">
-    <img class="hero-img-accent"
-      src="https://images.unsplash.com/photo-1522338242992-e1a54906a8da?w=400&auto=format&q=85"
-      alt="Resultado de corte profesional">
-    <div class="hero-badge-float">
-      <strong>★ 5.0</strong>
-      Clientes satisfechas
-    </div>
+    <img class="hero-img-main" src="https://images.unsplash.com/photo-1560869713-7d0a29430803?w=700&auto=format&q=85" alt="Estilista profesional" loading="lazy">
+    <img class="hero-img-accent" src="https://images.unsplash.com/photo-1522338242992-e1a54906a8da?w=400&auto=format&q=85" alt="Resultado de corte profesional" loading="lazy">
+    <div class="hero-badge-float"><strong>★ 5.0</strong> Clientes satisfechas</div>
   </div>
 </section>
 
-<!-- STRIP -->
 <div class="strip">
   <div class="strip-item"><span class="strip-dot">✦</span> Cortes de moda</div>
   <div class="strip-item"><span class="strip-dot">✦</span> Coloración profesional</div>
@@ -467,7 +442,6 @@ footer {
   <div class="strip-item"><span class="strip-dot">✦</span> Productos premium</div>
 </div>
 
-<!-- GALERÍA -->
 <section class="galeria" id="galeria">
   <div class="sec-header reveal">
     <div class="sec-label">✦ Nuestros trabajos</div>
@@ -475,35 +449,29 @@ footer {
     <p class="sec-sub">Cada trabajo es único. Así lucen nuestras clientas al salir.</p>
   </div>
   <div class="gallery-grid reveal" style="transition-delay:0.15s">
-    <!-- Corte principal — imagen grande -->
     <div class="gallery-item big">
-      <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=800&auto=format&q=85" alt="Corte de cabello profesional">
+      <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?w=800&auto=format&q=85" alt="Corte de cabello profesional" loading="lazy">
       <div class="overlay"><span class="overlay-label">Corte & Peinado</span></div>
     </div>
-    <!-- Coloración rubia -->
     <div class="gallery-item">
-      <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?w=500&auto=format&q=85" alt="Coloración rubia balayage">
+      <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?w=500&auto=format&q=85" alt="Coloración rubia balayage" loading="lazy">
       <div class="overlay"><span class="overlay-label">Coloración Balayage</span></div>
     </div>
-    <!-- Maquillaje social -->
     <div class="gallery-item">
-      <img src="https://images.unsplash.com/photo-1487412912498-0447578fcca8?w=500&auto=format&q=85" alt="Maquillaje social profesional">
+      <img src="https://images.unsplash.com/photo-1487412912498-0447578fcca8?w=500&auto=format&q=85" alt="Maquillaje social profesional" loading="lazy">
       <div class="overlay"><span class="overlay-label">Maquillaje Social</span></div>
     </div>
-    <!-- Uñas manicure -->
     <div class="gallery-item tall">
-      <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=500&auto=format&q=85" alt="Manicure profesional uñas">
+      <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=500&auto=format&q=85" alt="Manicure profesional uñas" loading="lazy">
       <div class="overlay"><span class="overlay-label">Manicure & Nail Art</span></div>
     </div>
-    <!-- Tratamiento capilar -->
     <div class="gallery-item">
-      <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=500&auto=format&q=85" alt="Tratamiento capilar">
+      <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=500&auto=format&q=85" alt="Tratamiento capilar" loading="lazy">
       <div class="overlay"><span class="overlay-label">Tratamiento Capilar</span></div>
     </div>
   </div>
 </section>
 
-<!-- SERVICIOS -->
 <section class="servicios" id="servicios">
   <div class="servicios-inner">
     <div class="sec-header reveal">
@@ -540,7 +508,6 @@ footer {
   </div>
 </section>
 
-<!-- TESTIMONIOS -->
 <section class="testimonios" id="testimonios">
   <div class="sec-header reveal">
     <div class="sec-label">✦ Lo que dicen nuestras clientas</div>
@@ -552,10 +519,7 @@ footer {
       <p class="testi-text">"Siempre salgo feliz. Atención personalizada de verdad, se nota que les importa el resultado."</p>
       <div class="testi-author">
         <div class="testi-avatar">M</div>
-        <div>
-          <div class="testi-name">Mariana L.</div>
-          <div class="testi-sub">Clienta habitual</div>
-        </div>
+        <div><div class="testi-name">Mariana L.</div><div class="testi-sub">Clienta habitual</div></div>
       </div>
     </div>
     <div class="testi-card reveal" style="transition-delay:0.1s">
@@ -563,10 +527,7 @@ footer {
       <p class="testi-text">"El mejor balayage que me han hecho en mi vida. Los colores quedaron perfectos. Vuelvo cada mes."</p>
       <div class="testi-author">
         <div class="testi-avatar">F</div>
-        <div>
-          <div class="testi-name">Fernanda R.</div>
-          <div class="testi-sub">Coloración & corte</div>
-        </div>
+        <div><div class="testi-name">Fernanda R.</div><div class="testi-sub">Coloración & corte</div></div>
       </div>
     </div>
     <div class="testi-card reveal" style="transition-delay:0.2s">
@@ -574,16 +535,12 @@ footer {
       <p class="testi-text">"Ambiente relajado, precios justos y resultados increíbles. Es mi salón de confianza desde hace años."</p>
       <div class="testi-author">
         <div class="testi-avatar">V</div>
-        <div>
-          <div class="testi-name">Valeria P.</div>
-          <div class="testi-sub">Maquillaje & uñas</div>
-        </div>
+        <div><div class="testi-name">Valeria P.</div><div class="testi-sub">Maquillaje & uñas</div></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- CITA -->
 <section class="cita-section" id="cita">
   <div class="cita-inner">
     <div class="cita-left reveal">
@@ -591,50 +548,25 @@ footer {
       <h2 class="sec-title">Agenda tu<br>cita hoy</h2>
       <p class="sec-sub">Rellena el formulario o escríbenos directamente por WhatsApp. Te confirmamos en menos de 2 horas.</p>
       <div class="cita-info">
-        <div class="cita-info-item">
-          <div class="cita-info-icon">📍</div>
-          Av. Las Flores 456, Local 5
-        </div>
-        <div class="cita-info-item">
-          <div class="cita-info-icon">🕐</div>
-          Lunes a Sábado · 9:00 AM – 7:00 PM
-        </div>
-        <div class="cita-info-item">
-          <div class="cita-info-icon">💬</div>
-          Respuesta garantizada en menos de 2 h
-        </div>
+        <div class="cita-info-item"><div class="cita-info-icon">📍</div> Av. Las Flores 456, Local 5</div>
+        <div class="cita-info-item"><div class="cita-info-icon">🕐</div> Lunes a Sábado · 9:00 AM – 7:00 PM</div>
+        <div class="cita-info-item"><div class="cita-info-icon">💬</div> Respuesta garantizada en menos de 2 h</div>
       </div>
     </div>
     <div class="cita-form reveal" style="transition-delay:0.15s">
       <form action="https://formsubmit.co/tu-email@dominio.com" method="POST">
-        <div class="form-group">
-          <label>Nombre completo</label>
-          <input type="text" name="nombre" placeholder="Ej. Valentina García" required>
-        </div>
+        <div class="form-group"><label>Nombre completo</label><input type="text" name="nombre" placeholder="Ej. Valentina García" required></div>
         <div class="form-row">
-          <div class="form-group">
-            <label>Correo electrónico</label>
-            <input type="email" name="email" placeholder="tu@correo.com" required>
-          </div>
-          <div class="form-group">
-            <label>Fecha deseada</label>
-            <input type="date" name="fecha">
-          </div>
+          <div class="form-group"><label>Correo electrónico</label><input type="email" name="email" placeholder="tu@correo.com" required></div>
+          <div class="form-group"><label>Fecha deseada</label><input type="date" name="fecha"></div>
         </div>
-        <div class="form-group">
-          <label>Servicio</label>
+        <div class="form-group"><label>Servicio</label>
           <select name="servicio">
-            <option>Corte + Peinado — $15</option>
-            <option>Coloración completa — $45</option>
-            <option>Manicure + Pedicure — $25</option>
-            <option>Maquillaje social — $30</option>
-            <option>Combo (corte + coloración)</option>
+            <option>Corte + Peinado — $15</option><option>Coloración completa — $45</option>
+            <option>Manicure + Pedicure — $25</option><option>Maquillaje social — $30</option><option>Combo (corte + coloración)</option>
           </select>
         </div>
-        <div class="form-group">
-          <label>Comentarios</label>
-          <textarea name="mensaje" placeholder="¿Tienes alguna preferencia o referencia de estilo?"></textarea>
-        </div>
+        <div class="form-group"><label>Comentarios</label><textarea name="mensaje" placeholder="¿Tienes alguna preferencia o referencia de estilo?"></textarea></div>
         <button type="submit" class="btn-form">Solicitar cita →</button>
         <input type="hidden" name="_next" value="https://tusitio.github.io/gracias.html">
       </form>
@@ -642,33 +574,19 @@ footer {
   </div>
 </section>
 
-<!-- MAPA -->
 <section class="mapa-section reveal">
-  <div class="sec-header" style="margin-bottom:2rem;">
-    <div class="sec-label">✦ Ubicación</div>
-    <h2 class="sec-title" style="font-size:1.8rem;">Encuéntranos</h2>
-  </div>
-  <iframe class="mapa-frame"
-    src="https://maps.google.com/maps?q=Av.%20Las%20Flores%20456&output=embed"
-    loading="lazy" allowfullscreen></iframe>
+  <div class="sec-header" style="margin-bottom:2rem;"><div class="sec-label">✦ Ubicación</div><h2 class="sec-title" style="font-size:1.8rem;">Encuéntranos</h2></div>
+  <iframe class="mapa-frame" src="https://maps.google.com/maps?q=Av.%20Las%20Flores%20456&output=embed" loading="lazy" allowfullscreen></iframe>
 </section>
 
-<!-- FOOTER -->
 <footer>
   <div class="footer-logo">Salón <em>Glamour</em></div>
   <p class="footer-text">© 2025 · Tu belleza es nuestra arte · Diseño web por <strong style="color:#c2607a;">César & Andie</strong></p>
-  <div class="footer-social">
-    <a href="#" class="social-btn" title="Instagram">ig</a>
-    <a href="#" class="social-btn" title="Facebook">fb</a>
-  </div>
+  <div class="footer-social"><a href="#" class="social-btn" title="Instagram">ig</a><a href="#" class="social-btn" title="Facebook">fb</a></div>
 </footer>
 
-<!-- WHATSAPP FLOAT -->
-<a href="https://wa.me/5359215072?text=Hola%2C%20quiero%20agendar%20una%20cita%20en%20Sal%C3%B3n%20Glamour"
-   class="wa-float" target="_blank" rel="noopener" title="Escríbenos por WhatsApp">
-  <svg viewBox="0 0 24 24" fill="currentColor">
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-  </svg>
+<a href="https://wa.me/5359215072?text=Hola%2C%20quiero%20agendar%20una%20cita%20en%20Sal%C3%B3n%20Glamour" class="wa-float" target="_blank" rel="noopener" title="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
 </a>
 
 <script>

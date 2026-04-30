@@ -34,7 +34,6 @@ body {
   overflow-x: hidden;
 }
 
-/* ── NOISE TEXTURE ── */
 body::before {
   content:'';
   position:fixed; inset:0;
@@ -42,7 +41,6 @@ body::before {
   pointer-events:none; z-index:0;
 }
 
-/* ── AMBIENT GLOW ── */
 .glow-1 {
   position:fixed; top:-20vh; left:-10vw;
   width:60vw; height:60vw; border-radius:50%;
@@ -56,7 +54,6 @@ body::before {
   pointer-events:none; z-index:0;
 }
 
-/* ── NAV ── */
 nav {
   position:fixed; top:0; left:0; right:0; z-index:100;
   padding:1.25rem 2rem;
@@ -83,7 +80,6 @@ nav {
 }
 .nav-cta:hover { background: var(--gold-light); transform: scale(1.03); }
 
-/* ── HERO ── */
 .hero {
   position:relative; z-index:1;
   min-height:100vh;
@@ -166,7 +162,6 @@ nav {
 }
 @keyframes scrollAnim { 0%{transform:scaleY(0);transform-origin:top} 50%{transform:scaleY(1);transform-origin:top} 51%{transform:scaleY(1);transform-origin:bottom} 100%{transform:scaleY(0);transform-origin:bottom} }
 
-/* ── SECTION ── */
 section { position:relative; z-index:1; }
 
 .section-label {
@@ -183,7 +178,6 @@ section { position:relative; z-index:1; }
   color:var(--muted); font-size:1rem; font-weight:300; line-height:1.7; max-width:520px;
 }
 
-/* ── DEMOS SECTION ── */
 .demos {
   padding:6rem 1.5rem;
   max-width:1280px; margin:0 auto;
@@ -278,13 +272,11 @@ section { position:relative; z-index:1; }
 }
 .btn-demo:hover { background:var(--gold); color:var(--black); border-color:var(--gold); }
 
-/* ── DIVIDER ── */
 .divider {
   max-width:1280px; margin:0 auto;
   height:1px; background:var(--border);
 }
 
-/* ── NOSOTROS ── */
 .nosotros {
   padding:6rem 1.5rem;
   max-width:1280px; margin:0 auto;
@@ -328,7 +320,6 @@ section { position:relative; z-index:1; }
 }
 .stat-label { color:var(--muted); font-size:0.82rem; text-transform:uppercase; letter-spacing:0.08em; }
 
-/* ── PROCESO ── */
 .proceso {
   padding:6rem 1.5rem;
   max-width:1280px; margin:0 auto;
@@ -363,7 +354,6 @@ section { position:relative; z-index:1; }
 }
 .step p { color:var(--muted); font-size:0.85rem; line-height:1.6; }
 
-/* ── CONTACTO ── */
 .contacto-section {
   padding:6rem 1.5rem;
   max-width:900px; margin:0 auto; text-align:center;
@@ -403,7 +393,6 @@ section { position:relative; z-index:1; }
   color:var(--muted); font-size:0.85rem; align-self:center;
 }
 
-/* ── FOOTER ── */
 footer {
   position:relative; z-index:1;
   border-top:1px solid var(--border);
@@ -413,7 +402,6 @@ footer {
 }
 footer strong { color:var(--gold); }
 
-/* ── ANIMATIONS ── */
 @keyframes fadeUp {
   from { opacity:0; transform:translateY(24px); }
   to   { opacity:1; transform:translateY(0); }
@@ -429,7 +417,6 @@ footer strong { color:var(--gold); }
 }
 .reveal.visible { opacity:1; transform:none; }
 
-/* ── RESPONSIVE ── */
 @media(max-width:900px){
   .nosotros { grid-template-columns:1fr; gap:3rem; }
 }
@@ -448,13 +435,11 @@ footer strong { color:var(--gold); }
 <div class="glow-1"></div>
 <div class="glow-2"></div>
 
-<!-- NAV -->
 <nav>
   <div class="nav-logo">César <span>& Andie</span></div>
   <a href="#contacto" class="nav-cta">Contáctanos →</a>
 </nav>
 
-<!-- HERO -->
 <section class="hero">
   <div class="hero-badge">✦ Disponibles para nuevos proyectos</div>
   <h1>Tu negocio merece<br>una web <em>que vende</em></h1>
@@ -472,7 +457,6 @@ footer strong { color:var(--gold); }
   </div>
 </section>
 
-<!-- DEMOS -->
 <section class="demos" id="demos">
   <div class="demos-header reveal">
     <div class="section-label">✦ Demos en vivo</div>
@@ -481,14 +465,11 @@ footer strong { color:var(--gold); }
   </div>
 
   <div class="demos-grid">
-    <!-- Restaurante -->
     <div class="demo-card reveal">
-      <img class="demo-card-img"
-        src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=700&auto=format&q=80"
-        alt="Demo Restaurante" loading="lazy">
+      <img class="demo-card-img" src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=700&auto=format&q=80" alt="Demo Restaurante" loading="lazy">
       <div class="demo-card-body">
         <span class="demo-tag">Restaurante</span>
-        <h3>Mesa & Sabor</h3>
+        <h3>Sabores Locales</h3>
         <p>Menú digital, reservas online y galería de platos. Ideal para atraer clientes y recibir pedidos.</p>
         <ul class="demo-features">
           <li>Botón de WhatsApp directo</li>
@@ -503,14 +484,11 @@ footer strong { color:var(--gold); }
       </div>
     </div>
 
-    <!-- Belleza -->
     <div class="demo-card reveal" style="transition-delay:0.1s">
-      <img class="demo-card-img"
-        src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=700&auto=format&q=80"
-        alt="Demo Salón de Belleza" loading="lazy">
+      <img class="demo-card-img" src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=700&auto=format&q=80" alt="Demo Salón de Belleza" loading="lazy">
       <div class="demo-card-body">
         <span class="demo-tag">Salón de Belleza</span>
-        <h3>Glam Studio</h3>
+        <h3>Salón Glamour</h3>
         <p>Catálogo de servicios, galería de trabajos y agenda de citas por WhatsApp.</p>
         <ul class="demo-features">
           <li>Agenda tu cita por WhatsApp</li>
@@ -525,14 +503,11 @@ footer strong { color:var(--gold); }
       </div>
     </div>
 
-    <!-- Taller -->
     <div class="demo-card reveal" style="transition-delay:0.2s">
-      <img class="demo-card-img"
-        src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=700&auto=format&q=80"
-        alt="Demo Taller Mecánico" loading="lazy">
+      <img class="demo-card-img" src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=700&auto=format&q=80" alt="Demo Taller Mecánico" loading="lazy">
       <div class="demo-card-body">
         <span class="demo-tag">Taller Mecánico</span>
-        <h3>AutoFix Pro</h3>
+        <h3>Mecánico Express</h3>
         <p>Servicios claros, botón de emergencia destacado y presupuesto sin compromiso.</p>
         <ul class="demo-features">
           <li>Botón de emergencia 24/7</li>
@@ -551,7 +526,6 @@ footer strong { color:var(--gold); }
 
 <div class="divider"></div>
 
-<!-- NOSOTROS -->
 <section class="nosotros" id="nosotros">
   <div class="nosotros-text reveal">
     <div class="section-label">✦ Quiénes somos</div>
@@ -597,7 +571,6 @@ footer strong { color:var(--gold); }
 
 <div class="divider"></div>
 
-<!-- PROCESO -->
 <section class="proceso" id="proceso">
   <div class="proceso-header reveal">
     <div class="section-label">✦ Cómo trabajamos</div>
@@ -634,7 +607,6 @@ footer strong { color:var(--gold); }
 
 <div class="divider"></div>
 
-<!-- CONTACTO -->
 <section class="contacto-section" id="contacto">
   <div class="contacto-box reveal">
     <div class="section-label">✦ Hablemos</div>
@@ -644,31 +616,27 @@ footer strong { color:var(--gold); }
       Sin compromisos, sin tecnicismos.
     </p>
     <div class="contact-btns">
-      <!-- César -->
-      <a href="https://wa.me/53952128?text=Hola%20C%C3%A9sar%2C%20vi%20tu%20portafolio%20y%20me%20interesa%20una%20p%C3%A1gina%20web%20para%20mi%20negocio"
+      <a href="https://wa.me/5359522128?text=Hola%20C%C3%A9sar%2C%20vi%20tu%20portafolio%20y%20me%20interesa%20una%20p%C3%A1gina%20web%20para%20mi%20negocio"
          class="btn-wa" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         César — WhatsApp
       </a>
       <span class="contact-divider">ó</span>
-      <!-- Andie -->
       <a href="https://wa.me/5359215072?text=Hola%20Andie%2C%20vi%20el%20portafolio%20y%20me%20interesa%20una%20p%C3%A1gina%20web%20para%20mi%20negocio"
          class="btn-wa" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         Andie — WhatsApp
       </a>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
   <p>Diseñado con precisión por <strong>César & Andie</strong> · Páginas 100% responsive · Hosting gratuito incluido</p>
   <p style="margin-top:0.4rem">© 2025 · Hecho con código limpio y mucho café ☕</p>
 </footer>
 
 <script>
-// Scroll reveal
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
 }, { threshold: 0.12 });
