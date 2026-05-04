@@ -355,6 +355,12 @@ footer {
 .wa-float svg { width:28px; height:28px; }
 @keyframes waPop { from{opacity:0;transform:scale(0.5)} to{opacity:1;transform:scale(1)} }
 
+.hamburger{display:none;background:none;border:none;cursor:pointer;padding:4px;flex-direction:column;gap:5px;color:var(--cream);}
+.hamburger span{display:block;width:22px;height:2px;background:currentColor;border-radius:2px;transition:all 0.3s;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0);}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
 @keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:none} }
 .reveal { opacity:0; transform:translateY(28px); transition:opacity 0.7s ease, transform 0.7s ease; }
 .reveal.visible { opacity:1; transform:none; }
@@ -367,7 +373,10 @@ footer {
   .ambiente-text { padding:3rem 2rem; }
 }
 @media(max-width:768px){
-  .nav-links { display:none; }
+  .hamburger{display:flex;}
+  .nav-links{position:fixed;top:62px;left:0;right:0;z-index:199;background:rgba(16,13,9,0.97);backdrop-filter:blur(18px);border-bottom:1px solid var(--border-dark);flex-direction:column;gap:0;padding:0.5rem 0;transform:translateY(-8px);opacity:0;pointer-events:none;transition:all 0.25s;display:flex!important;}
+  .nav-links.open{transform:translateY(0);opacity:1;pointer-events:all;}
+  .nav-links a{padding:0.9rem 1.5rem;font-size:0.9rem;border-bottom:1px solid rgba(255,255,255,0.06);}
   .menu-grid { grid-template-columns:1fr; }
   .testi-grid { grid-template-columns:1fr; }
   .reserva-section { grid-template-columns:1fr; gap:3rem; }
@@ -392,6 +401,7 @@ footer {
     <li><a href="#testimonios">Reseñas</a></li>
     <li><a href="#reserva">Reservar</a></li>
   </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menú"><span></span><span></span><span></span></button>
   <a href="#reserva" class="nav-cta">Reservar mesa</a>
 </nav>
 
@@ -535,7 +545,7 @@ footer {
 
 <footer>
   <div class="footer-logo">Sabores <em>Locales</em></div>
-  <p class="footer-text">© 2025 · Todos los derechos reservados · Diseño por <strong style="color:var(--amber)">César & Andie</strong></p>
+  <p class="footer-text">© 2026 · Todos los derechos reservados · Diseño por <strong style="color:var(--amber)">César & Andie</strong></p>
   <p class="footer-text">🍽️ Lun–Dom · 12:00 – 22:00</p>
 </footer>
 
@@ -548,6 +558,17 @@ const observer = new IntersectionObserver((entries) => {
   entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
 }, { threshold: 0.1 });
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.querySelector('.nav-links');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  navLinks.classList.toggle('open');
+});
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  hamburger.classList.remove('open');
+  navLinks.classList.remove('open');
+}));
 </script>
 </body>
 </html>

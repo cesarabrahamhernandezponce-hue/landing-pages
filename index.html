@@ -151,6 +151,13 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:2r
 .footer-text{color:var(--muted);font-size:0.8rem;text-align:center;}
 .footer-right{color:var(--muted);font-size:0.8rem;text-align:right;}
 
+/* HAMBURGER */
+.hamburger{display:none;background:none;border:none;cursor:pointer;padding:4px;flex-direction:column;gap:5px;color:var(--gold);}
+.hamburger span{display:block;width:22px;height:2px;background:currentColor;border-radius:2px;transition:all 0.3s;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0);}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
 /* ANIMATIONS */
 @keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @keyframes fadeDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
@@ -166,7 +173,10 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:2r
 @media(max-width:900px){.nosotros{grid-template-columns:1fr;gap:3rem;}}
 @media(max-width:640px){
   nav{padding:1rem 1.2rem;}
-  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .nav-links{position:fixed;top:61px;left:0;right:0;z-index:99;background:rgba(7,9,12,0.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);flex-direction:column;gap:0;padding:0.5rem 0;transform:translateY(-8px);opacity:0;pointer-events:none;transition:all 0.25s;display:flex!important;}
+  .nav-links.open{transform:translateY(0);opacity:1;pointer-events:all;}
+  .nav-links a{padding:0.9rem 1.5rem;font-size:0.9rem;border-bottom:1px solid rgba(255,255,255,0.05);}
   .hero{padding:7rem 1.2rem 4rem;}
   .demos,.nosotros,.proceso-inner,.contacto-section{padding:4rem 1.2rem;}
   .contacto-box{padding:2.5rem 1.4rem;}
@@ -192,6 +202,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:2r
     <li><a href="#proceso">Proceso</a></li>
     <li><a href="#contacto">Contacto</a></li>
   </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menú"><span></span><span></span><span></span></button>
   <a href="#contacto" class="nav-cta">Contáctanos →</a>
 </nav>
 
@@ -402,7 +413,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:2r
       Sin compromisos, sin tecnicismos.
     </p>
     <div class="contact-btns">
-      <a href="https://wa.me/5359521128?text=Hola%20C%C3%A9sar%2C%20vi%20tu%20portafolio%20y%20me%20interesa%20una%20p%C3%A1gina%20web%20para%20mi%20negocio"
+      <a href="https://wa.me/5359522128?text=Hola%20C%C3%A9sar%2C%20vi%20tu%20portafolio%20y%20me%20interesa%20una%20p%C3%A1gina%20web%20para%20mi%20negocio"
          class="btn-wa" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         César — WhatsApp
@@ -428,6 +439,17 @@ const obs = new IntersectionObserver((entries) => {
   entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
 }, { threshold: 0.1 });
 document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.querySelector('.nav-links');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  navLinks.classList.toggle('open');
+});
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  hamburger.classList.remove('open');
+  navLinks.classList.remove('open');
+}));
 </script>
 </body>
 </html>
